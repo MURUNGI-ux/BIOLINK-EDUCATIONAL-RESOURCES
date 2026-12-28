@@ -1,0 +1,2438 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioLink</title>
+
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <style>
+        /* Base page styling with Warm Beige and Sand theme */
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background-color: #F5E6D3;
+            background-image:
+                linear-gradient(rgba(194, 178, 128, 0.35) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(194, 178, 128, 0.35) 1px, transparent 1px),
+                linear-gradient(135deg, #F5E6D3 0%, #E0CDA9 100%);
+            background-size: 30px 30px, 30px 30px, 100% 100%;
+            animation: moveGrid 8s ease-in-out infinite alternate;
+            font-family: Arial, sans-serif;
+            color: #2C221E;
+            position: relative;
+            padding-bottom: 60px;
+            padding-top: 60px;
+            box-sizing: border-box;
+        }
+
+        @keyframes moveGrid {
+            0% { background-position: 0 0, 0 0, 0 0; }
+            100% { background-position: 0 150px, 0 150px, 0 0; }
+        }
+
+        /* Top Navigation Bar */
+        .navbar {
+            display: flex;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background-color: rgba(245, 230, 211, 0.9);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(194, 178, 128, 0.4);
+            z-index: 900;
+            padding: 0 25px;
+            box-sizing: border-box;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-brand {
+            font-size: 20px;
+            font-weight: bold;
+            color: #2C221E;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        /* Orange Gradient for "Bio" */
+        .gradient-bio {
+            background: linear-gradient(135deg, #FF6B00, #FFA800);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .home-icon-btn, .login-nav-btn, .class-select-wrapper, .profile-circle-btn {
+            background: rgba(194, 178, 128, 0.25);
+            border: 1px solid rgba(194, 178, 128, 0.5);
+            color: #2C221E;
+            border-radius: 12px;
+            padding: 6px 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.2s ease;
+        }
+
+        .home-icon-btn, .login-nav-btn, .profile-circle-btn {
+            cursor: pointer;
+        }
+
+        .home-icon-btn:hover, .login-nav-btn:hover, .profile-circle-btn:hover {
+            background-color: #C2B280;
+            border-color: #A89868;
+            transform: translateY(-2px);
+        }
+
+        .profile-circle-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            padding: 0;
+            justify-content: center;
+            overflow: hidden;
+            background: #EFE4D3;
+        }
+
+        .profile-circle-btn img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        .class-select-wrapper select {
+            background: transparent;
+            border: none;
+            color: #2C221E;
+            font-size: 14px;
+            font-weight: bold;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .class-select-wrapper select option {
+            background-color: #EFE4D3;
+            color: #2C221E;
+        }
+
+        
+        }
+
+        .hero-badge {
+            background: rgba(194, 178, 128, 0.3);
+            border: 1px solid #C2B280;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            color: #6E5F38;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-title {
+            font-size: 48px;
+            font-weight: 800;
+            margin: 0 0 15px 0;
+            color: #2C221E;
+            line-height: 1.2;
+            max-width: 700px;
+        }
+
+        .hero-description {
+            font-size: 18px;
+            color: #5C5248;
+            max-width: 580px;
+            line-height: 1.6;
+            margin: 0 0 35px 0;
+        }
+
+        .hero-cta-btn {
+            background-color: #8C7A4B;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            padding: 16px 36px;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(140, 122, 75, 0.35);
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .hero-cta-btn:hover {
+            background-color: #6E5F38;
+            transform: translateY(-3px);
+            box-shadow: 0 14px 30px rgba(140, 122, 75, 0.45);
+        }
+
+        /* Pop-up Overlay with Blurred Background */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(44, 34, 30, 0.4);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: flex;
+            justify-content: center;
+            align-items: center;    
+            z-index: 1000;
+        }
+
+        .popup-box {
+            background: #EFE4D3;
+            color: #2C221E;
+            padding: 30px;
+            border-radius: 28px;
+            text-align: center;
+            box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.15);
+            width: 310px;
+            border: 1px solid rgba(194, 178, 128, 0.5);
+            animation: scaleUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+        }
+
+        @keyframes scaleUp {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .popup-box h2 {
+            margin-top: 0;
+            font-size: 22px;
+        }
+
+        .reg-form, .login-form, .profile-form {
+            display: none;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        input, textarea {
+            padding: 12px;
+            background-color: #F8F1E5;
+            border: 1px solid rgba(194, 178, 128, 0.6);
+            border-radius: 14px;
+            color: #2C221E;
+            font-size: 14px;
+            outline: none;
+            font-family: inherit;
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: #8C7B6B;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #A89868;
+        }
+
+        .action-btn {
+            margin-top: 10px;
+            padding: 12px 20px;
+            background-color: #8C7A4B;
+            color: white;
+            border: none;
+            border-radius: 14px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 14px;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        .action-btn:hover {
+            background-color: #6E5F38;
+        }
+
+        .toggle-text {
+            margin-top: 15px;
+            font-size: 13px;
+            color: #6C5D50;
+        }
+
+        .toggle-text span {
+            color: #8C7A4B;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .profile-img-preview {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: #F8F1E5;
+            border: 2px dashed rgba(194, 178, 128, 0.8);
+            margin: 0 auto 10px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .profile-img-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Main Subjects Dashboard */
+        .dashboard-container {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: calc(100vh - 120px);
+            padding: 40px 20px;
+            box-sizing: border-box;
+            animation: fadeInPage 0.4s ease-out;
+        }
+
+        @keyframes fadeInPage {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .dashboard-container h1 {
+            font-size: 32px;
+            margin-bottom: 5px;
+            color: #2C221E;
+        }
+
+        .dashboard-container p {
+            color: #5C5248;
+            margin-bottom: 40px;
+        }
+
+        .subject-grid {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 25px 30px;
+            margin: 0 auto;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        /* Subject Buttons */
+        .subject-item-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 360px;
+            height: 90px;
+            cursor: pointer;
+            flex: 0 0 360px;
+        }
+
+        .subject-circle-btn {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: #EFE4D3;
+            border: 2px solid #C2B280;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+            z-index: 3;
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s, background-color 0.3s;
+        }
+
+        .subject-card-info {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0px;
+            height: 64px;
+            background: #EFE4D3;
+            border: 1px solid #C2B280;
+            border-radius: 32px;
+            display: flex;
+            align-items: center;
+            padding-left: 0px;
+            opacity: 0;
+            overflow: hidden;
+            white-space: nowrap;
+            z-index: 1;
+            transition: all 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .subject-card-info h3 {
+            margin: 0;
+            font-size: 17px;
+            color: #2C221E;
+            font-weight: bold;
+            letter-spacing: 0.3px;
+        }
+
+        .subject-item-wrapper:hover .subject-circle-btn {
+            transform: translateX(-125px) rotate(-360deg);
+            border-color: #8C7A4B;
+            background-color: #E6D7C3;
+        }
+
+        .subject-item-wrapper:hover .subject-card-info {
+            width: 250px;
+            transform: translateX(-125px);
+            padding-left: 88px;
+            opacity: 1;
+            border-color: #8C7A4B;
+        }
+
+        /* Subject Page View */
+        .subject-page-view {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: calc(100vh - 120px);
+            padding: 40px 20px;
+            box-sizing: border-box;
+            animation: slideLeft 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+        }
+
+        @keyframes slideLeft {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .content-box {
+            background: #EFE4D3;
+            border: 1px solid rgba(194, 178, 128, 0.5);
+            border-radius: 24px;
+            padding: 40px;
+            max-width: 750px;
+            width: 100%;
+            box-sizing: border-box;
+            box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .content-box h2 {
+            margin-top: 0;
+            color: #8C7A4B;
+            font-size: 28px;
+            border-bottom: 1px solid rgba(194, 178, 128, 0.4);
+            padding-bottom: 15px;
+        }
+
+        .content-box p {
+            color: #3D322B;
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .topic-card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+            margin-top: 15px;
+        }
+
+        .topic-card {
+            background: #F8F1E5;
+            border: 1px solid #C2B280;
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-3px);
+            border-color: #8C7A4B;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+        }
+
+        .topic-card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .topic-card-icon {
+            font-size: 24px;
+            background: rgba(194, 178, 128, 0.25);
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .topic-card-content h5 {
+            margin: 0 0 4px 0;
+            font-size: 16px;
+            color: #2C221E;
+            font-weight: bold;
+        }
+
+        .topic-card-content p {
+            margin: 0;
+            font-size: 13px;
+            color: #6C5D50;
+            line-height: 1.4;
+        }
+
+        .card-expand-indicator {
+            margin-left: auto;
+            font-size: 12px;
+            color: #8C7A4B;
+            font-weight: bold;
+        }
+
+        .topic-card-details {
+            display: none;
+            margin-top: 10px;
+            padding-top: 12px;
+            border-top: 1px dashed rgba(194, 178, 128, 0.6);
+            color: #3D322B;
+            font-size: 14px;
+            line-height: 1.6;
+            animation: fadeInDetails 0.3s ease;
+        }
+
+        @keyframes fadeInDetails {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .topic-card.active {
+            border-color: #8C7A4B;
+            background: #EFE4D3;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .topic-card.active .topic-card-details {
+            display: block;
+        }
+
+        .back-btn {
+            background: transparent;
+            color: #6C5D50;
+            border: 1px solid rgba(194, 178, 128, 0.6);
+            padding: 8px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-bottom: 20px;
+            align-self: flex-start;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.2s, border-color 0.2s;
+        }
+
+        .back-btn:hover {
+            color: #2C221E;
+            border-color: #8C7A4B;
+        }
+
+        /* Floating Circle Buttons */
+        .notes-circle-btn {
+            position: fixed;
+            bottom: 110px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #8C7A4B;
+            color: white;
+            border: none;
+            box-shadow: 0 6px 20px rgba(140, 122, 75, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 800;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .notes-circle-btn:hover {
+            transform: scale(1.1);
+            background-color: #6E5F38;
+        }
+
+        .tasks-wrapper {
+            position: fixed;
+            bottom: 25px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 800;
+        }
+
+        .tasks-circle-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #8C7A4B;
+            color: white;
+            border: none;
+            box-shadow: 0 6px 20px rgba(140, 122, 75, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 30px;
+            font-weight: 300;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .tasks-wrapper:hover .tasks-circle-btn {
+            transform: scale(1.1);
+            background-color: #6E5F38;
+        }
+
+        .tasks-label {
+            font-size: 11px;
+            font-weight: bold;
+            color: #5C5248;
+            margin-top: 3px;
+            text-transform: lowercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Side Drawers */
+        .notes-drawer, .tasks-drawer {
+            position: fixed;
+            top: 0;
+            right: -380px;
+            width: 340px;
+            height: 100%;
+            background: #EFE4D3;
+            box-shadow: -5px 0 25px rgba(0, 0, 0, 0.15);
+            z-index: 950;
+            padding: 25px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            transition: right 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            border-left: 1px solid rgba(194, 178, 128, 0.5);
+            overflow-y: auto;
+        }
+
+        .notes-drawer.open, .tasks-drawer.open {
+            right: 0;
+        }
+
+        .notes-header, .tasks-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .notes-header h3, .tasks-header h3 {
+            margin: 0;
+            font-size: 20px;
+            color: #8C7A4B;
+        }
+
+        .close-notes-btn, .close-tasks-btn {
+            background: transparent;
+            border: none;
+            color: #6C5D50;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .notes-textarea {
+            width: 100%;
+            flex-grow: 1;
+            resize: none;
+            margin-bottom: 15px;
+            box-sizing: border-box;
+            line-height: 1.5;
+        }
+
+        /* Task & Timer Drawer Components */
+        .drawer-section {
+            background: #F8F1E5;
+            border: 1px solid #C2B280;
+            border-radius: 16px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .drawer-section h4 {
+            margin: 0 0 12px 0;
+            font-size: 15px;
+            color: #2C221E;
+        }
+
+        .timer-display {
+            font-size: 32px;
+            font-weight: bold;
+            text-align: center;
+            color: #8C7A4B;
+            margin: 10px 0;
+            font-family: monospace;
+        }
+
+        .timer-inputs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .timer-inputs input {
+            width: 33%;
+            text-align: center;
+            padding: 8px;
+        }
+
+        .timer-controls {
+            display: flex;
+            gap: 8px;
+        }
+
+        .timer-controls button {
+            flex: 1;
+            padding: 8px;
+            font-size: 13px;
+        }
+
+        .add-task-box {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .add-task-box input {
+            flex: 1;
+            padding: 8px 12px;
+        }
+
+        .task-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px;
+            background: #EFE4D3;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .task-item.completed span {
+            text-decoration: line-through;
+            color: #8C7B6B;
+        }
+
+        .task-item input[type="checkbox"] {
+            cursor: pointer;
+        }
+
+        .task-item span {
+            flex-grow: 1;
+            word-break: break-word;
+        }
+
+        .delete-task-btn {
+            background: none;
+            border: none;
+            color: #A85858;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .global-footer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4A4036;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            border-top: 1px solid rgba(194, 178, 128, 0.4);
+            background-color: rgba(224, 205, 169, 0.85);
+            backdrop-filter: blur(5px);
+            z-index: 500;
+        }
+
+        .chat-fab{
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #c2b280;
+            color: white;
+            border-radius: 30px;
+            padding: 12px 20px;
+            border: none;
+            z-index: 999;
+            cursor: pointer;
+        }
+        #chat-modal{
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            width: 300px;
+            height: 400px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            z-index: 1000;
+        }
+        .success-toast {
+            display: none;
+            position: fixed;
+            bottom: 80px;            
+            left: 50%;                
+            transform: translateX(-50%);
+            background-color: #5B7052;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 14px;
+            box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.15);
+            font-weight: bold;
+            z-index: 2000;
+            animation: slideUpFade 0.3s ease-in-out;
+        }
+
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translate(-50%, 10px); }
+            to { opacity: 1; transform: translate(-50%, 0); }
+        }
+        /* SLIDESHOW ONLY FOR HOME MIDDLE */
+.bg-slideshow{
+  position: absolute;
+  top:0; left:0; width:100%; height:100%;
+  z-index:0;
+}
+.slide{
+  position: absolute;
+  top:0; left:0; width:100%; height:100%;
+  background-size: cover;
+  background-position: center;
+  opacity:0;
+  animation: fadeSlide 28s infinite;
+}
+.slide:nth-child(1){ animation-delay: 0s; }
+.slide:nth-child(2){ animation-delay: 4s; }
+.slide:nth-child(3){ animation-delay: 8s; }
+.slide:nth-child(4){ animation-delay: 12s; }
+.slide:nth-child(5){ animation-delay: 16s; }
+.slide:nth-child(6){ animation-delay: 20s; }
+.slide:nth-child(7){ animation-delay: 24s; }
+
+@keyframes fadeSlide{
+  0% { opacity:0; }
+  10% { opacity:1; }
+  33% { opacity:1; }
+  43% { opacity:0; }
+  100% { opacity:0; }
+}
+.slideshow-overlay{
+  position: absolute;
+  top:0; left:0; width:100%; height:100%;
+  background: rgba(245,230,211,0.55);
+  z-index:1;
+}
+.hero-badge, .hero-title, .hero-description, .hero-cta-btn{
+  position: relative;
+  z-index:2;
+}
+html, body{
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+body{
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+.landing-hero-container{
+  flex: 1; /* This makes it stretch to footer */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  margin: 0;
+  padding: 60px 20px;
+  box-sizing: border-box;
+}
+footer{
+  margin-top: 0 !important;
+}
+
+/* --- PAGE BACKGROUNDS PER SUBJECT --- */
+body.bg-biology {
+    background-image: linear-gradient(rgba(245,230,211,0.88), rgba(245,230,211,0.88)), url('images/bg/biology-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+body.bg-chemistry {
+    background-image: linear-gradient(rgba(245,230,211,0.88), rgba(245,230,211,0.88)), url('images/bg/chemistry-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+body.bg-food {
+    background-image: linear-gradient(rgba(245,230,211,0.88), rgba(245,230,211,0.88)), url('images/bg/food-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+body.bg-physics {
+    background-image: linear-gradient(rgba(245,230,211,0.88), rgba(245,230,211,0.88)), url('images/bg/physics-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.quote-card {
+    margin-top: 25px;
+    max-width: 520px;
+    padding: 18px 22px;
+    background: rgba(255, 255, 255, 0.65); /* transparent */
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 16px;
+    border: 1px solid rgba(194, 178, 128, 0.4);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    text-align: center;
+    animation: fadeIn 0.6s ease;
+    position: relative;
+    z-index: 5;
+}
+.quote-card p {
+    margin: 0;
+    font-size: 16px;
+    font-style: italic;
+    color: #2C221E;
+    line-height: 1.5;
+    font-weight: 500;
+}
+.quote-card span {
+    display: block;
+    margin-top: 8px;
+    font-size: 12px;
+    color: #8C7A4B;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+#aiChatBtn{position:fixed;bottom:20px;right:20px;width:60px;height:60px;background:#2C221E;color:#C2B280;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;cursor:pointer;z-index:99999;box-shadow:0 8px 20px rgba(0,0,0,0.3);}
+#aiChatBox{position:fixed;bottom:90px;right:20px;width:360px;max-width:92vw;height:470px;background:#fff;border-radius:18px;display:none;flex-direction:column;z-index:99999;box-shadow:0 15px 40px rgba(0,0,0,0.25);overflow:hidden;border:1px solid #C2B280;}
+.ai-header{background:#2C221E;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;}
+#aiMessages{flex:1;overflow-y:auto;padding:15px;display:flex;flex-direction:column;gap:10px;}
+.ai-msg{padding:10px 14px;border-radius:14px;font-size:14px;line-height:1.4;max-width:85%;word-wrap:break-word;}
+.ai-msg.bot{background:#F5F0E6;color:#2C221E;align-self:flex-start;}
+.ai-msg.user{background:#2C221E;color:white;align-self:flex-end;}
+.ai-input{display:flex;padding:10px;border-top:1px solid #eee;}
+.ai-input input{flex:1;border:1px solid #ddd;border-radius:20px;padding:10px 14px;outline:none;}
+.ai-input button{margin-left:8px;background:#2C221E;color:white;border:none;border-radius:50%;width:40px;height:40px;cursor:pointer;}
+
+/* --- ELEGANT EDUCATIONAL INTRO SCREEN --- */
+.edu-intro-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: #14110F; /* Deep obsidian background */
+    z-index: 99999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    /* Pure CSS automatic fade-out and pointer removal */
+    animation: autoDismissOverlay 0.8s cubic-bezier(0.16, 1, 0.3, 1) 2.8s forwards;
+}
+
+/* Glassmorphic Minimalist Card */
+.edu-intro-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 40px 50px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(194, 178, 128, 0.15);
+    border-radius: 24px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    
+    /* Subtle zoom & fade in entrance */
+    animation: cardEntrance 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Minimalist Glowing Helix Dots */
+.edu-dna-icon {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.edu-dna-icon span {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #FF6B00;
+    box-shadow: 0 0 12px rgba(255, 107, 0, 0.6);
+    animation: pulseDot 1.4s ease-in-out infinite alternate;
+}
+
+.edu-dna-icon span:nth-child(2) {
+    background: #C2B280;
+    box-shadow: 0 0 12px rgba(194, 178, 128, 0.6);
+    animation-delay: 0.3s;
+}
+
+.edu-dna-icon span:nth-child(3) {
+    background: #FFA800;
+    box-shadow: 0 0 12px rgba(255, 168, 0, 0.6);
+    animation-delay: 0.6s;
+}
+
+/* Title Styling & Elegant Reveal */
+.edu-title {
+    font-family: 'Arial', sans-serif;
+    font-size: 42px;
+    font-weight: 800;
+    color: #F5E6D3;
+    letter-spacing: 3px;
+    margin: 0 0 10px 0;
+    opacity: 0;
+    transform: translateY(15px);
+    animation: textSlideUp 0.8s ease forwards 0.4s;
+}
+
+.edu-title .highlight {
+    background: linear-gradient(135deg, #FF6B00, #FFA800);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Subtitle Reveal */
+.edu-tagline {
+    font-size: 11px;
+    font-weight: 600;
+    color: #A89868;
+    letter-spacing: 4px;
+    margin: 0 0 30px 0;
+    opacity: 0;
+    transform: translateY(10px);
+    animation: textSlideUp 0.8s ease forwards 0.6s;
+}
+
+/* Sleek Animated Progress Track */
+.edu-progress-track {
+    width: 200px;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.edu-progress-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #FF6B00, #C2B280);
+    border-radius: 3px;
+    animation: progressFill 2.2s cubic-bezier(0.4, 0, 0.2, 1) 0.3s forwards;
+}
+
+/* --- KEYFRAME ANIMATIONS --- */
+@keyframes cardEntrance {
+    0% { opacity: 0; transform: scale(0.92); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulseDot {
+    0% { transform: translateY(0); opacity: 0.5; }
+    100% { transform: translateY(-8px); opacity: 1; }
+}
+
+@keyframes textSlideUp {
+    0% { opacity: 0; transform: translateY(15px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes progressFill {
+    0% { width: 0%; }
+    100% { width: 100%; }
+}
+
+/* Automatic Fade-out & Complete Deactivation */
+@keyframes autoDismissOverlay {
+    0% {
+        opacity: 1;
+        visibility: visible;
+    }
+    99% {
+        opacity: 0;
+        visibility: visible;
+    }
+    100% {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        display: none;
+    }
+}
+
+
+    </style>
+
+<style id="biolink-auth-motion">
+/* BioLink login portal: layered motion */
+#biolinkAuth.popup-overlay{
+  opacity:0;
+  animation:portalBackdropIn .42s ease-out forwards;
+  backdrop-filter:blur(0);
+}
+@keyframes portalBackdropIn{
+  from{opacity:0;backdrop-filter:blur(0)}
+  to{opacity:1;backdrop-filter:blur(7px)}
+}
+#biolinkAuth .auth-shell{
+  transform-origin:center;
+  animation:portalCardIn .72s cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes portalCardIn{
+  0%{opacity:0;transform:translateY(34px) scale(.94) rotateX(5deg);filter:blur(5px)}
+  65%{opacity:1;filter:blur(0)}
+  100%{opacity:1;transform:translateY(0) scale(1) rotateX(0)}
+}
+#biolinkAuth .auth-side:before{
+  content:"";position:absolute;width:230px;height:230px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.16);left:-115px;top:34%;
+  box-shadow:0 0 0 22px rgba(255,255,255,.035),0 0 0 48px rgba(255,255,255,.025);
+  animation:portalOrbit 13s ease-in-out infinite alternate;
+}
+#biolinkAuth .auth-side:after{animation:portalFloat 9s ease-in-out infinite alternate}
+@keyframes portalFloat{from{transform:translate(0,0) rotate(0)}to{transform:translate(-18px,-22px) rotate(14deg)}}
+@keyframes portalOrbit{from{transform:translateY(-18px) scale(.92)}to{transform:translate(28px,22px) scale(1.08)}}
+#biolinkAuth .auth-brand{animation:portalFadeUp .65s .18s both}
+#biolinkAuth .auth-side h2{animation:portalFadeUp .65s .28s both}
+#biolinkAuth .auth-side p{animation:portalFadeUp .65s .38s both}
+#biolinkAuth .auth-perks div{animation:portalFadeUp .55s both}
+#biolinkAuth .auth-perks div:nth-child(1){animation-delay:.42s}
+#biolinkAuth .auth-perks div:nth-child(2){animation-delay:.52s}
+#biolinkAuth .auth-perks div:nth-child(3){animation-delay:.62s}
+@keyframes portalFadeUp{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+#biolinkAuth .auth-main>*{animation:portalFadeUp .5s both}
+#biolinkAuth .auth-main>.auth-close{animation:portalPop .45s .35s both}
+#biolinkAuth .auth-main>.auth-eyebrow{animation-delay:.2s}
+#biolinkAuth .auth-main>.auth-heading{animation-delay:.27s}
+#biolinkAuth .auth-main>.auth-sub{animation-delay:.34s}
+#biolinkAuth .auth-main>.auth-tabs{animation-delay:.4s}
+#biolinkAuth .auth-form:not([hidden]) .auth-field,
+#biolinkAuth .auth-form:not([hidden]) .auth-row,
+#biolinkAuth .auth-form:not([hidden]) .auth-message,
+#biolinkAuth .auth-form:not([hidden]) .auth-submit{animation:portalFadeUp .42s both}
+#biolinkAuth .auth-form:not([hidden])>*:nth-child(1){animation-delay:.04s}
+#biolinkAuth .auth-form:not([hidden])>*:nth-child(2){animation-delay:.09s}
+#biolinkAuth .auth-form:not([hidden])>*:nth-child(3){animation-delay:.14s}
+#biolinkAuth .auth-form:not([hidden])>*:nth-child(4){animation-delay:.19s}
+#biolinkAuth .auth-form:not([hidden])>*:nth-child(5){animation-delay:.24s}
+@keyframes portalPop{from{opacity:0;transform:scale(.65) rotate(-35deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+#biolinkAuth .auth-tabs button{position:relative;overflow:hidden}
+#biolinkAuth .auth-tabs button:active{transform:scale(.97)}
+#biolinkAuth .auth-submit{position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s,filter .25s}
+#biolinkAuth .auth-submit:before{
+ content:"";position:absolute;top:-60%;left:-45%;width:28%;height:220%;
+ background:rgba(255,255,255,.24);transform:rotate(25deg);transition:left .65s ease;
+}
+#biolinkAuth .auth-submit:hover:before{left:125%}
+#biolinkAuth .auth-submit:hover{transform:translateY(-3px);box-shadow:0 13px 26px rgba(98,87,232,.32)}
+#biolinkAuth .auth-close{transition:transform .25s,background .25s,color .25s}
+#biolinkAuth .auth-close:hover{transform:rotate(90deg);background:#e8eaff;color:#5146c8}
+#biolinkAuth .auth-field input,#biolinkAuth .auth-field select{transition:border-color .22s,box-shadow .22s,transform .22s}
+#biolinkAuth .auth-field input:focus,#biolinkAuth .auth-field select:focus{transform:translateY(-1px)}
+@media(prefers-reduced-motion:reduce){
+ #biolinkAuth.popup-overlay,#biolinkAuth .auth-shell,#biolinkAuth .auth-side:before,
+ #biolinkAuth .auth-side:after,#biolinkAuth .auth-main>*,
+ #biolinkAuth .auth-perks div,#biolinkAuth .auth-form:not([hidden])>*{
+  animation:none!important;filter:none!important
+ }
+}
+</style>
+
+</head>
+<body>
+
+<!-- ELEGANT EDUCATIONAL INTRO ANIMATION -->
+<div class="edu-intro-overlay">
+    <div class="edu-intro-card">
+        <!-- Glowing Strand Symbol -->
+        <div class="edu-dna-icon">
+            <span></span><span></span><span></span>
+        </div>
+        
+        <!-- Animated Title Reveal -->
+        <h1 class="edu-title">
+            <span class="highlight">Bio</span>Link
+        </h1>
+        
+        <!-- Minimal Tagline -->
+        <p class="edu-tagline">KNOWLEDGE • DISCOVERY • GROWTH</p>
+        
+        <!-- Elegant Progress Bar -->
+        <div class="edu-progress-track">
+            <div class="edu-progress-bar"></div>
+        </div>
+    </div>
+</div>
+
+    <header class="navbar" id="topNavbar">
+        <div class="nav-brand" onclick="goHome()">
+            <span><span class="gradient-bio">Bio</span>Link</span>
+        </div>
+       
+        <div class="nav-controls">
+            <button class="profile-circle-btn" onclick="openProfileModal()" title="Account Profile">
+                <svg id="defaultProfileIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <img id="navProfileImg" src="" alt="Profile">
+            </button>
+            
+             
+      
+            <button onclick="window.location.href='library.html'" style="background: rgba(194, 178, 128, 0.25); border: 1px solid rgba(194, 178, 128, 0.5); color: #2c221e; border-radius: 12px; padding: 6px 12px; display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: bold; cursor: pointer;">MY LIBRARY</button>
+            
+
+            <div class="class-select-wrapper" title="Change Class">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                    <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                </svg>
+                <select id="classSelector" onchange="changeClass(this.value)">
+                    <option value="S1">S1</option>
+                    <option value="S2">S2</option>
+                    <option value="S3">S3</option>
+                    <option value="S4">S4</option>
+                </select>
+            </div>
+            
+         
+            <button class="home-icon-btn" onclick="goHome()" title="Go to Home Page">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                <span id="navHomeText">Home</span>
+            </button>
+
+        </div>
+    </header>
+
+    <div class="landing-hero-container" id="homePage">
+  <!-- SLIDESHOW BEHIND -->
+  <div class="bg-slideshow">
+    <div class="slide" style="background-image: url('images/slide1.jpg');"></div>
+    <div class="slide" style="background-image: url('images/slide2.jpg');"></div>
+    <div class="slide" style="background-image: url('images/slide3.jpg');"></div>
+    <div class="slide" style="background-image: url('images/slide4.jpg');"></div>
+    <div class="slide" style="background-image: url('images/slide5.jpg');"></div>
+    <div class="slide" style="background-image: url('images/slide6.jpg');"></div>
+    <div class="slide" style="background-image: url('images/slide7.jpg');"></div>
+    <div class="slide" style="background-image: url('images/slide8.jpg');"></div>
+    <div class="slideshow-overlay"></div>
+  </div>
+
+  <!-- YOUR EXISTING CONTENT - STAYS SAME -->
+  <div class="hero-badge">🎓 Your Personal Science Portal</div>
+  <h1 class="hero-title">Welcome to <span class="gradient-bio">Bio</span>Link</h1>
+  <p class="hero-description">
+    <strong>Explore structured lessons across Biology, Chemistry, and Food & Nutrition. Track your study notes and elevate your learning journey.</strong>
+  </p>
+  <button class="hero-cta-btn" onclick="showSubjectsDashboard()">
+    Explore Subjects →
+  </button>
+  <div class="quote-card" id="quoteCard">
+      <p id="quoteText">EDUCATION IS THE MOST POWERFUL WEAPON TO CHANGE THE WORLD</p>
+      <span id="quoteAuthor">- NELSON MANDELA</span>
+  </div>
+     <script>
+  const myQuotes = [
+    ["Education is the most powerful weapon to change the world.","Nelson Mandela"],
+    ["The beautiful thing about learning is that no one can take it away.","B.B. King"],
+    ["Success is the sum of small efforts, repeated daily.","Robert Collier"],
+    ["The expert in anything was once a beginner.","Helen Hayes"],
+    ["Push yourself, because no one else will do it for you.","BioLink"],
+    ["Great things never come from comfort zones.","Anonymous"],
+    ["Stay curious, stay humble, keep learning.","BioLink"],
+    ["Small progress is still progress.","Anonymous"],
+    ["Dream it. Believe it. Build it.","BioLink"],
+    ["Winners are not people who never fail, but who never quit.","BioLink"],
+
+];    
+
+  function newQuoteNow(){
+    let used = JSON.parse(localStorage.getItem('bio_q')||'[]');
+    if(used.length >= myQuotes.length) used = [];
+    let avail = [];
+    for(let i=0;i<myQuotes.length;i++){ if(!used.includes(i)) avail.push(i); }
+    let pick = avail[Math.floor(Math.random()*avail.length)];
+    used.push(pick);
+    localStorage.setItem('bio_q', JSON.stringify(used));
+    document.getElementById('quoteText').innerText = '"' + myQuotes[pick][0] + '"';
+    document.getElementById('quoteAuthor').innerText = '- ' + myQuotes[pick][1];
+  }
+  newQuoteNow();
+  </script>
+
+
+
+</div>
+
+    
+
+    <div class="popup-overlay" id="profilePopup" style="display: none;">
+        <div class="popup-box">
+            <button onclick="closeProfileModal()" style="position: absolute; top: 15px; right: 20px; background: none; border: none; color: #6C5D50; font-size: 20px; cursor: pointer;">&times;</button>
+            <h2 id="profileModalTitle">Account Info</h2>
+           
+            <form class="profile-form" id="profileForm" style="display: flex;" onsubmit="saveProfile(event)">
+                <div class="profile-img-preview" onclick="document.getElementById('profilePicInput').click()" title="Click to Upload Profile Photo">
+                    <img id="modalProfileImg" src="" alt="Profile Image" style="display: none;">
+                    <svg id="modalDefaultIcon" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#8C7B6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                        <circle cx="12" cy="13" r="4"></circle>
+                    </svg>
+                </div>
+                <input type="file" id="profilePicInput" accept="image/*" style="display: none;" onchange="previewProfileImage(event)">
+               
+                <input type="text" id="editUsername" placeholder="Username" required>
+                <button type="submit" class="action-btn">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="dashboard-container" id="dashboard">
+        <h1 id="dashTitle">Welcome "User" (S1)</h1>
+        <p id="dashSubtitle">Select a subject to begin learning</p>
+       
+        <div class="subject-grid">
+            <div class="subject-item-wrapper" onclick="openSubjectPage('Biology')">
+                <div class="subject-circle-btn">🧬</div>
+                <div class="subject-card-info">
+                    <h3 id="subjectBioTitle">Biology</h3>
+                </div>
+            </div>
+
+            <div class="subject-item-wrapper" onclick="openSubjectPage('Chemistry')">
+                <div class="subject-circle-btn">🧪</div>
+                <div class="subject-card-info">
+                    <h3 id="subjectChemTitle">Chemistry</h3>
+                </div>
+            </div>
+
+             <div class="subject-item-wrapper" onclick="openSubjectPage('Physics')">
+                <div class="subject-circle-btn">🧪</div>
+                <div class="subject-card-info">
+                    <h3 id="subjectChemTitle">PHYSICS</h3>
+                </div>
+            </div>
+
+            <div class="subject-item-wrapper" onclick="openSubjectPage('Vocational')">
+                <div class="subject-circle-btn"></div>
+                <div class="subject-card-info">
+                    <h3 id="subjectChemTitle">VOCATIONAL</h3>
+                </div>
+            </div>
+
+            <div class="subject-item-wrapper" onclick="openSubjectPage('Food')">
+                <div class="subject-circle-btn">🥗</div>
+                <div class="subject-card-info">
+                    <h3 id="subjectFoodTitle">Food &amp; Nutrition</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="subject-page-view" id="subjectPageView">
+        <div style="max-width: 750px; width: 100%; display: flex; flex-direction: column;">
+            <button class="back-btn" id="backBtn" onclick="closeSubjectPage()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                <span id="backBtnText">← Back to Subjects</span>
+            </button>
+           
+            <div class="content-box">
+                <h2 id="pageIntroTitle">Subject Title</h2>
+                <p id="pageIntroText">Subject explanation details...</p>
+                <h4 id="pageTopicsHeader" style="color: #6C5D50; margin-bottom: 12px; font-size: 18px;">Core Syllabus Topics:</h4>
+                <div id="pageIntroTopics" class="topic-card-grid"></div>
+            </div>
+        </div>
+
+        <button class="notes-circle-btn" id="notesCircleBtn" onclick="toggleNotesDrawer()" title="Subject Notes & Summary">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+            </svg>
+        </button>
+
+        <div class="tasks-wrapper" id="tasksWrapper">
+            <button class="tasks-circle-btn" onclick="toggleTasksDrawer()" title="Daily Tasks & Timer">
+                +
+            </button>
+            <span class="tasks-label">tasks</span>
+        </div>
+    </div>
+
+    <div class="notes-drawer" id="notesDrawer">
+        <div class="notes-header">
+            <h3 id="notesDrawerTitle">My Summary Notes</h3>
+            <button class="close-notes-btn" onclick="toggleNotesDrawer()">&times;</button>
+        </div>
+        <textarea class="notes-textarea" id="notesContent" placeholder="Write down your key notes and summaries here..."></textarea>
+        <button class="action-btn" onclick="saveNotes()">Save Notes</button>
+    </div>
+
+    <div class="tasks-drawer" id="tasksDrawer">
+        <div class="tasks-header">
+            <h3>Daily Tasks &amp; Timer</h3>
+            <button class="close-tasks-btn" onclick="toggleTasksDrawer()">&times;</button>
+        </div>
+       
+        <div class="drawer-section">
+            <h4>Study Timer</h4>
+            <div class="timer-display" id="timerDisplay">00:00:00</div>
+            <div class="timer-inputs">
+                <input type="number" id="timerHrs" placeholder="HH" min="0" max="99">
+                <input type="number" id="timerMins" placeholder="MM" min="0" max="59">
+                <input type="number" id="timerSecs" placeholder="SS" min="0" max="59">
+            </div>
+            <div class="timer-controls">
+                <button class="action-btn" style="margin-top:0;" onclick="startTimer()">Start</button>
+                <button class="action-btn" style="margin-top:0; background-color:#8C7B6B;" onclick="pauseTimer()">Pause</button>
+                <button class="action-btn" style="margin-top:0; background-color:#A85858;" onclick="resetTimer()">Reset</button>
+            </div>
+        </div>
+
+        <div class="drawer-section">
+            <h4>Daily Goals</h4>
+            <div class="add-task-box">
+                <input type="text" id="newTaskInput" placeholder="Add a task...">
+                <button class="action-btn" style="margin-top:0; width:auto; padding: 8px 16px;" onclick="addTask()">Add</button>
+            </div>
+            <ul class="task-list" id="taskList"></ul>
+        </div>
+    </div>
+
+    <div class="success-toast" id="successNotification">
+        <span id="successMessage">✓ Action Successful! Welcome to BioLink.</span>
+    </div>
+
+   
+
+<div class="popup-overlay" id="biolinkAuth" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="authHeading">
+ <div class="auth-shell">
+  <section class="auth-side">
+   <div class="auth-brand"><span>Bio</span>Link.</div>
+   <div>
+    <div style="font-size:11px;font-weight:800;letter-spacing:2px;color:#a9fff0">YOUR LEARNING SPACE</div>
+    <h2>Learn boldly.<br>Go further.</h2>
+    <p>A smarter place to explore ideas, organise your learning and keep making progress.</p>
+    <div class="auth-perks">
+     <div><b>✦</b> Your subjects and learning resources in one place</div>
+     <div><b>◷</b> Personal study notes, goals and focus timer</div>
+     <div><b>↗</b> A learning space that grows with you</div>
+    </div>
+   </div>
+   <small>KNOWLEDGE • DISCOVERY • GROWTH</small>
+  </section>
+  <section class="auth-main">
+   <button class="auth-close" type="button" onclick="closeAuthPortal()" aria-label="Close">×</button>
+   <div class="auth-eyebrow">WELCOME TO BIOLINK</div>
+   <h2 class="auth-heading" id="authHeading">Your next chapter starts here.</h2>
+   <p class="auth-sub" id="authSub">Sign in to continue to your personal learning space.</p>
+   <div class="auth-tabs">
+    <button type="button" id="authLoginTab" class="active" onclick="switchAuthTab('login')">Sign in</button>
+    <button type="button" id="authRegisterTab" onclick="switchAuthTab('register')">Create account</button>
+   </div>
+   <form class="auth-form" id="portalLoginForm" onsubmit="portalAuthSubmit(event,'login')">
+    <div class="auth-field"><label for="portalLoginEmail">Email address</label><input id="portalLoginEmail" type="email" placeholder="you@example.com" autocomplete="username" required></div>
+    <div class="auth-field"><label for="portalLoginPassword">Password</label><div style="position:relative"><input id="portalLoginPassword" type="password" placeholder="Enter your password" autocomplete="current-password" required style="padding-right:68px"><button type="button" class="auth-link" style="position:absolute;right:13px;top:15px" onclick="togglePortalPassword('portalLoginPassword',this)">Show</button></div></div>
+    <div class="auth-row"><label><input type="checkbox" id="portalRemember" style="accent-color:#6257e8"> Keep me signed in</label><button type="button" class="auth-link" onclick="portalForgotPassword()">Forgot password?</button></div>
+    <div class="auth-message" id="loginMessage" aria-live="polite"></div>
+    <button class="auth-submit" type="submit">Sign in to BioLink&nbsp; →</button>
+   </form>
+   <form class="auth-form" id="portalRegisterForm" hidden onsubmit="portalAuthSubmit(event,'register')">
+    <div class="auth-field"><label for="portalName">Your name</label><input id="portalName" type="text" placeholder="How should we call you?" autocomplete="name" minlength="2" required></div>
+    <div class="auth-field"><label for="portalRegisterEmail">Email address</label><input id="portalRegisterEmail" type="email" placeholder="you@example.com" autocomplete="email" required></div>
+    <div class="auth-field"><label for="portalClass">Your class</label><select id="portalClass" required><option value="">Choose your class</option><option>S1</option><option>S2</option><option>S3</option><option>S4</option><option>S5</option><option>S6</option></select></div>
+    <div class="auth-field"><label for="portalRegisterPassword">Create password</label><div style="position:relative"><input id="portalRegisterPassword" type="password" placeholder="At least 8 characters" minlength="8" autocomplete="new-password" required style="padding-right:68px" oninput="updatePasswordStrength(this.value)"><button type="button" class="auth-link" style="position:absolute;right:13px;top:15px" onclick="togglePortalPassword('portalRegisterPassword',this)">Show</button></div><div class="strength"><i></i><i></i><i></i><i></i></div><div class="strength-label" id="strengthLabel">Use 8+ characters with a mix of letters and numbers.</div></div>
+    <div class="auth-field"><label for="portalConfirmPassword">Confirm password</label><input id="portalConfirmPassword" type="password" placeholder="Enter it again" autocomplete="new-password" required></div>
+    <div class="auth-message" id="registerMessage" aria-live="polite"></div>
+    <button class="auth-submit" type="submit">Create my learning account&nbsp; →</button>
+   </form>
+   <div class="auth-foot">By continuing, you agree to use BioLink responsibly.<br><span style="color:#a0a6b8">Demo portal: accounts are stored in this browser only.</span></div>
+  </section>
+ </div>
+</div>
+
+
+    <script>
+        let currentClass = 'S1';
+        let activeUsername = 'User';
+        let currentSubject = '';
+        let userNotes = {};
+        let tasks = [];
+        let timerInterval = null;
+        let totalSeconds = 0;
+
+        const subjectData = {
+            en: {
+                Biology: {
+                    title: "Introduction to Biology",
+                    desc: "Biology is the natural science that studies life and living organisms, including their physical structure, chemical processes, molecular interactions, physiological mechanisms, development, and evolution.",
+                    topics: [
+                        {
+                            name: "Cell Biology & Structure",
+                            desc: "Explore cellular organelles, membrane dynamics, and fundamental life functions.",
+                            icon: "🔬",
+                            info: "Key Concepts: Mitochondria (energy unit), Nucleus (genetic center), and Cell Membrane. You will learn the difference between plant and animal cells, osmosis, and active transport processes.",
+                            noteslink: "notes1.pdf"
+                        },
+                        {
+                            name: "Genetics & DNA Inheritance",
+                            desc: "Understand Mendelian genetics, DNA double helix structure, and gene expression.",
+                            icon: "🧬",
+                            info: "Key Concepts: DNA base pairing (A-T, C-G), Punnett Squares for dominant and recessive traits, gene mutations, and how traits pass across generations.",
+                            noteslink: "notes2.pdf"
+                        },
+                        {
+                            name: "Human Anatomy & Physiology",
+                            desc: "Study major human organ systems, homeostasis, and physiological mechanisms.",
+                            icon: "👁️",
+                            info: `<strong>Key Concepts:</strong> Circulatory system, respiratory gas exchange, nervous system, and vision.<br><br>
+                                   <strong>Featured Lesson: How the Human Eye Works (Bright Side)</strong>
+                                   <div style="margin-top: 12px; position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; border: 1px solid #C2B280;">
+                                       <iframe src="https://www.youtube-nocookie.com/embed/gvo3pEHJR6o"
+                                               title="Bright Side - How the Human Eye Works"
+                                               style="position: absolute; top:0; left: 0; width: 100%; height: 100%; border:0;"
+                                               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                               allowfullscreen>
+                                       </iframe>
+                                   </div>`
+                        }
+                    ]
+                },
+                Chemistry: {
+                    title: "Introduction to Chemistry",
+                    desc: "Chemistry studies matter, its properties, how and why substances combine or separate to form other substances, and how substances interact with energy.",
+                    topics: [
+                        {
+                            name: "Atomic Structure & Periodic Table",
+                            desc: "Learn about protons, neutrons, electrons, and atomic arrangements.",
+                            icon: "⚛️",
+                            info: "Key Concepts: Atomic mass, valence electrons, periodic trends, isotopes, and electronic configuration."
+                        },
+                        {
+                            name: "Chemical Bonding & Reactions",
+                            desc: "Discover ionic, covalent, and metallic bonding along with balancing chemical equations.",
+                            icon: "🧪",
+                            info: "Key Concepts: Synthesis, decomposition, single-replacement, double-replacement reactions, and balancing stoichiometry."
+                        },
+                        {
+                            name: "Acids, Bases & pH Scale",
+                            desc: "Understand pH levels, neutralization, indicators, and aqueous solutions.",
+                            icon: "🧫",
+                            info: "Key Concepts: Logarithmic pH scale (0-14), Arrhenius & Brønsted-Lowry definitions, and titration fundamentals."
+                        }
+                    ]
+                },
+                VOCATIONAL: {
+                    title: "Introduction to Vocational ",
+                    desc: "Chemistry studies matter, its properties, how and why substances combine or separate to form other substances, and how substances interact with energy.",
+                    topics: [
+                        {
+                            name: "Atomic Structure & Periodic Table",
+                            desc: "Learn about protons, neutrons, electrons, and atomic arrangements.",
+                            icon: "⚛️",
+                            info: "Key Concepts: Atomic mass, valence electrons, periodic trends, isotopes, and electronic configuration."
+                        },
+                        {
+                            name: "Chemical Bonding & Reactions",
+                            desc: "Discover ionic, covalent, and metallic bonding along with balancing chemical equations.",
+                            icon: "🧪",
+                            info: "Key Concepts: Synthesis, decomposition, single-replacement, double-replacement reactions, and balancing stoichiometry."
+                        },
+                        {
+                            name: "Acids, Bases & pH Scale",
+                            desc: "Understand pH levels, neutralization, indicators, and aqueous solutions.",
+                            icon: "🧫",
+                            info: "Key Concepts: Logarithmic pH scale (0-14), Arrhenius & Brønsted-Lowry definitions, and titration fundamentals."
+                        }
+                    ]
+                },
+                Food: {
+                    title: "Food & Nutrition Essentials",
+                    desc: "Food & Nutrition focuses on dietetics, nutrients, healthy cooking practices, food safety, and physiological energy expenditure.",
+                    topics: [
+                        {
+                            name: "Macronutrients & Micronutrients",
+                            desc: "Explore carbohydrates, proteins, fats, vitamins, and minerals.UNLOCK THE DIRECT UNCDC PATH",
+                            icon: "🥗",
+                            info: "Key Concepts: Essential vs non-essential amino acids, dietary fiber, vitamin deficiency diseases, and mineral absorption."
+                        },
+                        {
+                            name: "Food Safety & Hygiene",
+                            desc: "Learn food preservation, cross-contamination prevention, and safety standards.",
+                            icon: "🧼",
+                            info: "Key Concepts: Temperature danger zones (4°C - 60°C), bacterial growth prevention, and proper storage protocols."
+                        },
+                        {
+                            name: "Meal Planning & Energy Balance",
+                            desc: "Understand caloric intake, metabolic rates, and balanced diets across life stages.",
+                            icon: "🍎",
+                            info: "Key Concepts: Basal Metabolic Rate (BMR), Recommended Daily Intake (RDI), and dietary adjustments for activity levels."
+                        }
+                    ]
+                }
+            }
+        };
+
+        // LEADERBOARD SYSTEM
+function addPoints(action, pts){
+  let user = localStorage.getItem('activeUsername') || 'User';
+  let board = JSON.parse(localStorage.getItem('leaderboard') || '{}');
+  if(!board[user]) board[user] = { points: 0, actions: 0, lastActive: new Date().toLocaleString() };
+  board[user].points += pts;
+  board[user].actions += 1;
+  board[user].lastActive = new Date().toLocaleString();
+  localStorage.setItem('leaderboard', JSON.stringify(board));
+  updateLeaderboardUI();
+}
+
+function updateLeaderboardUI(){
+  let board = JSON.parse(localStorage.getItem('leaderboard') || '{}');
+  let sorted = Object.entries(board).sort((a,b)=> b[1].points - a[1].points);
+  let list = document.getElementById('leaderboardList');
+  if(!list) return;
+  list.innerHTML = '';
+  sorted.forEach(([name,data], index)=>{
+    let rank = index===0? '🥇' : index===1? '🥈' : index===2? '🥉' : `#${index+1}`;
+    list.innerHTML += `<div style="display:flex;justify-content:space-between;padding:12px 14px;background:${index===0?'#8C7A4B;color:white':'#F8F1E5'};border-radius:12px;margin-bottom:8px;border:1px solid #C2B280;">
+      <span><b>${rank} ${name}</b> <small style="opacity:0.7">(${data.actions} actions)</small></span>
+      <b>${data.points} pts</b>
+    </div>`;
+  });
+}
+
+        window.addEventListener('DOMContentLoaded', () => {
+  if(localStorage.getItem('isLoggedIn')!== 'true'){
+    document.getElementById('welcomePopup').style.display='flex';
+  } else {
+    document.getElementById('welcomePopup').style.display='none';
+    document.getElementById('navLoginText').innerText = localStorage.getItem('activeUsername') || 'User';
+  }
+});
+
+        function goHome() {
+            showNewQuote()
+            document.body.classList.remove('bg-biology','bg-chemistry','bg-food','bg-physics','bg-mathematics')
+            document.getElementById('homePage').style.display = 'flex';
+            document.getElementById('dashboard').style.display = 'none';
+            document.getElementById('subjectPageView').style.display = 'none';
+            closeDrawers();
+        }
+
+        function showSubjectsDashboard() {
+            document.body.classList.remove('bg-biology','bg-chemistry','bg-food','bg-physics','bg-mathematics')
+            addPoints('Explore',3);
+            document.getElementById('homePage').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'flex';
+            document.getElementById('subjectPageView').style.display = 'none';
+            updateDashboardHeading();
+            closeDrawers();
+        }
+
+        function openSubjectPage(subjectKey) {
+            document.body.classList.remove('bg-biology','bg-chemistry','bg-food','bg-physics','bg-mathematics')
+            document.body.classList.add('bg-'+subjectKey.toLowerCase());
+            addPoints('Open'+subjectKey,5);
+            currentSubject = subjectKey;
+            document.getElementById('dashboard').style.display = 'none';
+            document.getElementById('homePage').style.display = 'none';
+           
+            const pageView = document.getElementById('subjectPageView');
+            pageView.style.display = 'flex';
+
+            const data = subjectData.en[subjectKey];
+            document.getElementById('pageIntroTitle').innerText = data.title;
+            document.getElementById('pageIntroText').innerText = data.desc;
+
+            const topicsGrid = document.getElementById('pageIntroTopics');
+            topicsGrid.innerHTML = '';
+           
+            data.topics.forEach((topic) => {
+                const card = document.createElement('div');
+                card.className = 'topic-card';
+                card.onclick = function() {
+                    card.classList.toggle('active');
+                };
+
+                card.innerHTML = `
+                    <div class="topic-card-header">
+                        <div class="topic-card-icon">${topic.icon}</div>
+                        <div class="topic-card-content">
+                            <h5>${topic.name}</h5>
+                            <p>${topic.desc}</p>
+                        <a href="${topic.noteslink}" target="_blank" onclick="event.stopPropagation()" style="display:inline-block; backgground:#2563eb; color: black; padding:6px 12px; border-radius:5px; text-decoration: none; margin-top:8px; ">READ NOTES</a>
+                        </div>
+                        <span class="card-expand-indicator">▼</span>
+                    </div>
+                    <div class="topic-card-details">
+                        ${topic.info}
+                    </div>
+                `;
+                topicsGrid.appendChild(card);
+            });
+
+            document.getElementById('notesContent').value = userNotes[currentSubject] || '';
+        }
+
+        function closeSubjectPage() {
+            showSubjectsDashboard();
+        }
+
+        function changeClass(val) {
+            currentClass = val;
+            updateDashboardHeading();
+            showToast(`Switched to Class ${val}`);
+        }
+
+        function updateDashboardHeading() {
+            document.getElementById('dashTitle').innerText = `Welcome "${activeUsername}" (${currentClass})`;
+        }
+
+       function openLoginModal(){
+  document.getElementById('welcomePopup').style.display='flex';
+  document.getElementById('welcomeChoices').style.display='block';
+  document.getElementById('registerForm').style.display='none';
+  document.getElementById('loginForm').style.display='none';
+}
+
+function showForm(type){
+  document.getElementById('welcomeChoices').style.display='none';
+  if(type==='register'){
+    document.getElementById('registerForm').style.display='flex';
+    document.getElementById('loginForm').style.display='none';
+    document.getElementById('popupTitle').innerText='Create an Account';
+  } else {
+    document.getElementById('loginForm').style.display='flex';
+    document.getElementById('registerForm').style.display='none';
+    document.getElementById('popupTitle').innerText='Welcome Back';
+  }
+}
+
+function handleAuthSubmit(e, actionType){
+  e.preventDefault();
+  let name = document.getElementById('regUsername')?.value || 'Student';
+  if(actionType==='Login'){
+    name = document.getElementById('loginEmail').value.split('@')[0];
+  }
+  localStorage.setItem('isLoggedIn','true');
+  localStorage.setItem('activeUsername', name);
+  document.getElementById('navLoginText').innerText = name;
+  document.getElementById('welcomePopup').style.display='none';
+  document.getElementById('homePage').style.display='flex';
+  showToast(actionType+' Successful!');
+}
+        function openProfileModal() {
+            document.getElementById('profilePopup').style.display = 'flex';
+            document.getElementById('editUsername').value = activeUsername;
+        }
+
+        function closeProfileModal() {
+            document.getElementById('profilePopup').style.display = 'none';
+        }
+
+        function previewProfileImage(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const imgUrl = e.target.result;
+                    document.getElementById('modalProfileImg').src = imgUrl;
+                    document.getElementById('modalProfileImg').style.display = 'block';
+                    document.getElementById('modalDefaultIcon').style.display = 'none';
+
+                    document.getElementById('navProfileImg').src = imgUrl;
+                    document.getElementById('navProfileImg').style.display = 'block';
+                    document.getElementById('defaultProfileIcon').style.display = 'none';
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function saveProfile(e) {
+            e.preventDefault();
+            const newName = document.getElementById('editUsername').value;
+            if (newName.trim()) {
+                activeUsername = newName;
+                document.getElementById('navLoginText').innerText = activeUsername;
+                updateDashboardHeading();
+            }
+            closeProfileModal();
+            showToast('Profile updated!');
+        }
+
+        function toggleNotesDrawer() {
+            const drawer = document.getElementById('notesDrawer');
+            document.getElementById('tasksDrawer').classList.remove('open');
+            drawer.classList.toggle('open');
+        }
+
+        function toggleTasksDrawer() {
+            const drawer = document.getElementById('tasksDrawer');
+            document.getElementById('notesDrawer').classList.remove('open');
+            drawer.classList.toggle('open');
+        }
+
+        function closeDrawers() {
+            document.getElementById('notesDrawer').classList.remove('open');
+            document.getElementById('tasksDrawer').classList.remove('open');
+        }
+
+        function saveNotes() {
+            addPoints('save Notes',10);
+            if (currentSubject) {
+                userNotes[currentSubject] = document.getElementById('notesContent').value;
+                showToast(`Notes saved for ${currentSubject}!`);
+            } else {
+                showToast('Notes saved!');
+            }
+            toggleNotesDrawer();
+        }
+
+        /* Task List Functions */
+        function addTask() {
+            addPoints('add Task',5);
+            const input = document.getElementById('newTaskInput');
+            const text = input.value.trim();
+            if (text) {
+                tasks.push({ id: Date.now(), text: text, completed: false });
+                input.value = '';
+                renderTasks();
+            }
+        }
+
+        function toggleTask(id) {
+            addPoints('completed task',15);
+            tasks = tasks.map(t => t.id === id ? { ...t, completed: !t.completed } : t);
+            renderTasks();
+        }
+
+        function deleteTask(id) {
+            tasks = tasks.filter(t => t.id !== id);
+            renderTasks();
+        }
+
+        function renderTasks() {
+            const list = document.getElementById('taskList');
+            list.innerHTML = '';
+            tasks.forEach(task => {
+                const li = document.createElement('li');
+                li.className = `task-item ${task.completed ? 'completed' : ''}`;
+                li.innerHTML = `
+                    <input type="checkbox" ${task.completed ? 'checked' : ''} onchange="toggleTask(${task.id})">
+                    <span>${task.text}</span>
+                    <button class="delete-task-btn" onclick="deleteTask(${task.id})">&times;</button>
+                `;
+                list.appendChild(li);
+            });
+        }
+
+        /* Timer Functions */
+        function startTimer() {
+            if (timerInterval) return;
+
+            if (totalSeconds <= 0) {
+                const hrs = parseInt(document.getElementById('timerHrs').value) || 0;
+                const mins = parseInt(document.getElementById('timerMins').value) || 0;
+                const secs = parseInt(document.getElementById('timerSecs').value) || 0;
+                totalSeconds = (hrs * 3600) + (mins * 60) + secs;
+            }
+
+            if (totalSeconds <= 0) return;
+
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                totalSeconds--;
+                updateTimerDisplay();
+                if (totalSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    timerInterval = null;
+                    showToast('⏰ Time is up!');
+                }
+            }, 1000);
+        }
+
+        function pauseTimer() {
+            clearInterval(timerInterval);
+            timerInterval = null;
+        }
+
+        function resetTimer() {
+            pauseTimer();
+            totalSeconds = 0;
+            document.getElementById('timerHrs').value = '';
+            document.getElementById('timerMins').value = '';
+            document.getElementById('timerSecs').value = '';
+            updateTimerDisplay();
+        }
+
+        function updateTimerDisplay() {
+            const hrs = Math.floor(totalSeconds / 3600);
+            const mins = Math.floor((totalSeconds % 3600) / 60);
+            const secs = totalSeconds % 60;
+            document.getElementById('timerDisplay').innerText =
+                `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('successNotification');
+            document.getElementById('successMessage').innerText = `✓ ${msg}`;
+            toast.style.display = 'block';
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+
+        const currentUser = JSON.parse(localStorage.getItem('user'));
+        const currentClassId = currentUser.classId; // e.g. "class_6A"
+        const currentUserName = currentUser.name;
+
+        const chatBtn = document.getElementById('class-chat-btn');
+        const modal = document.getElementById('chat-modal');
+
+        chatBtn.onclick = () => {
+  modal.style.display = 'flex';
+  document.getElementById('class-name').innerText = currentClassId;
+  loadMessages();
+};
+
+document.getElementById('close-chat').onclick = () => modal.style.display = 'none';
+
+// Send message - ONLY saves to that class
+document.getElementById('send-btn').onclick = () => {
+  const text = document.getElementById('chat-input').value;
+  if(!text) return;
+
+  const message = {
+    classId: currentClassId, // <-- THIS LOCKS CHAT TO CLASS
+    user: currentUserName,
+    text: text,
+    time: new Date().toLocaleTimeString()
+  };
+
+  // Save to your backend / Firebase / localStorage
+  saveMessage(message);
+  document.getElementById('chat-input').value = '';
+};
+
+function saveMessage(msg){
+  let allChats = JSON.parse(localStorage.getItem('classChats') || '{}');
+  if(!allChats[msg.classId]) allChats[msg.classId] = [];
+  allChats[msg.classId].push(msg);
+  localStorage.setItem('classChats', JSON.stringify(allChats));
+  loadMessages();
+}
+
+function loadMessages(){
+  let allChats = JSON.parse(localStorage.getItem('classChats') || '{}');
+  let myClassMessages = allChats[currentClassId] || [];
+  const box = document.getElementById('chat-messages');
+  box.innerHTML = myClassMessages.map(m => `<p><b>${m.user}:</b> ${m.text}</p>`).join('');
+}
+   </script>
+
+<script>
+function handleAuthSubmit(event, type) {
+  event.preventDefault();
+ 
+  // get the name and email from the popup
+  let nameField = document.getElementById('regUsername');
+  let emailField = document.getElementById('loginEmail');
+  let regEmailField = document.querySelector('#registerForm input[type="email"]');
+
+  let name = nameField ? nameField.value : 'Student';
+  let email = '';
+ 
+  if (type === 'Sign Up') {
+    email = regEmailField ? regEmailField.value : '';
+  } else {
+    email = emailField ? emailField.value : '';
+  }
+
+  if (!name || !email) {
+    alert('Please fill name and email');
+    return;
+  }
+
+  // SAVE FOR ADMIN
+  let allUsers = JSON.parse(localStorage.getItem('allUsers') || '[]');
+  allUsers.push({
+    name: name,
+    email: email,
+    classId: 'Class 6A',
+    loginTime: new Date().toLocaleString(),
+    type: type
+  });
+  localStorage.setItem('allUsers', JSON.stringify(allUsers));
+  localStorage.setItem('user', JSON.stringify({name: name, email: email}));
+
+  alert('SUCCESS! Saved: ' + name + ' - Now open admin.html with password 1234');
+ 
+  // close popup
+  document.getElementById('welcomePopup').style.display = 'none';
+  document.body.style.overflow = 'auto';
+}
+</script>
+
+<!-- 3. SCRIPT -->
+<script>
+const allSubjects = ["Mathematics","English","Biology","Chemistry","Physics","History","Geography","CRE","IRE","Entrepreneurship","Agriculture","Computer","Literature","Kiswahili","Commerce"];
+
+function openNotes(){
+  const grid = document.getElementById('subjectGrid');
+  grid.innerHTML = "";
+  allSubjects.forEach(s => {
+    grid.innerHTML += `<div onclick="openSubject('${s}')" style="padding:15px;background:#f2f2f2;border-radius:10px;text-align:center;font-weight:600;cursor:pointer;">${s}</div>`;
+  });
+  document.getElementById('notesDrawer').style.display = 'block';
+}
+function closeNotes(){
+  document.getElementById('notesDrawer').style.display = 'none';
+}
+function openSubject(name){
+  // This opens new page
+  window.location.href = "notes.html?subject=" + name.toLowerCase();
+}
+// Auto slideshow
+let currentSlide = 0;
+const slides = docutment.querySelectorAll('.slide');
+if(slides.length > 0){
+  slides[0].classList.add('active');
+  setInterval(()=>{
+    slides[currentSlide].classList.remove('active');
+    currentSlide = (currentSlide + 1) % slides.length;
+    slides[currentSlide].classList.add('active');
+  }, 4000); // changes every 4 seconds
+if(localStorage.getItem('isLoggedIn')!== 'true'){
+    window.location.href = 'login.html';
+}
+
+// --- MOTIVATION QUOTES SYSTEM - NO REPEAT ---
+const eduQuotes = [
+    { text: "Education is the most powerful weapon which you can use to change the world.", author: "Nelson Mandela" },
+    { text: "The beautiful thing about learning is that no one can take it away from you.", author: "B.B. King" },
+    { text: "Success is the sum of small efforts, repeated day in and day out.", author: "Robert Collier" },
+    { text: "Don't watch the clock; do what it does. Keep going.", author: "Sam Levenson" },
+    { text: "The expert in anything was once a beginner.", author: "Helen Hayes" },
+    { text: "Your limitation—it's only your imagination.", author: "BioLink" },
+    { text: "Push yourself, because no one else is going to do it for you.", author: "BioLink" },
+    { text: "Great things never come from comfort zones.", author: "Anonymous" },
+    { text: "Dream it. Believe it. Build it.", author: "BioLink" },
+    { text: "The harder you work for something, the greater you'll feel when you achieve it.", author: "Murungi Ryan" },
+    { text: "Science is not only a disciple of reason but, also, one of romance and passion.", author: "Stephen Hawking" },
+    { text: "Learning is not attained by chance, it must be sought for with ardor.", author: "Abigail Adams" },
+    { text: "Every expert was once a student who never gave up.", author: "BioLink" },
+    { text: "Biology gives you a brain. Life turns it into a mind.", author: "Jeffrey Eugenides" },
+    { text: "Curiosity is the wick in the candle of learning.", author: "William A. Ward" },
+    { text: "Study hard, for the well is deep, and our brains are shallow.", author: "Richard Baxter" },
+    { text: "The future belongs to those who prepare for it today.", author: "Malcolm X" },
+    { text: "Mistakes are proof that you are trying.", author: "Jennifer Lim" },
+    { text: "You don't have to be great to start, but you have to start to be great.", author: "Zig Ziglar" },
+    { text: "Knowledge is power. Information is liberating.", author: "Kofi Annan" },
+    { text: "Focus on your goal. Don't look in any direction but ahead.", author: "BioLink" },
+    { text: "Small progress is still progress.", author: "BioLink" },
+    { text: "The best way to predict the future is to create it.", author: "Peter Drucker" },
+    { text: "Strive for progress, not perfection.", author: "BioLink" },
+    { text: "Winners are not people who never fail, but people who never quit.", author: "BioLink" },
+    { text: "Your attitude determines your altitude in science and life.", author: "BioLink" },
+    { text: "Today is your opportunity to build the tomorrow you want.", author: "Ken Poirot" },
+    { text: "Discipline is the bridge between goals and accomplishment.", author: "Jim Rohn" },
+    { text: "Every lesson you learn today builds your future.", author: "BioLink" },
+    { text: "Stay curious, stay humble, keep learning.", author: "BioLink" }
+];
+
+
+
+function showNewQuote() {
+    let used = JSON.parse(localStorage.getItem('biolink_used_quotes') || '[]');
+
+    // If all quotes used, reset
+    if (used.length >= eduQuotes.length) {
+        used = [];
+    }
+
+    // Find unused quotes
+    let available = eduQuotes.map((_, i) => i).filter(i =>!used.includes(i));
+
+    // Pick random from available
+    const randomIndex = available[Math.floor(Math.random() * available.length)];
+    used.push(randomIndex);
+    localStorage.setItem('biolink_used_quotes', JSON.stringify(used));
+
+    // Show it
+    const quote = eduQuotes[randomIndex];
+    document.getElementById('quoteText').innerText = `"${quote.text}"`;
+    document.getElementById('quoteAuthor').innerText = `- ${quote.author}`;
+}
+
+// Show quote on page load and when going home
+document.addEventListener('DOMContentLoaded', showNewQuote);
+
+// Call this inside your goHome() and showSubjectsDashboard()
+const originalGoHome = window.goHome;
+window.goHome = function() {
+    document.body.classList.remove('bg-biology','bg-chemistry','bg-food','bg-physics','bg-agriculture');
+    showNewQuote();
+    originalGoHome();
+}
+
+    
+// Function to toggle dark mode
+function toggleDarkMode() {
+    const isDark = document.body.classList.toggle('dark-mode');
+    const btn = document.getElementById('themeToggleBtn');
+    
+    if (btn) {
+        btn.textContent = isDark ? '☀️' : '🌙';
+    }
+    
+    localStorage.setItem('bioLinkTheme', isDark ? 'dark' : 'light');
+}
+
+// Ensure theme state loads on boot
+document.addEventListener('DOMContentLoaded', () => {
+    const savedTheme = localStorage.getItem('bioLinkTheme');
+    const btn = document.getElementById('themeToggleBtn');
+    
+    if (savedTheme === 'dark') {
+        document.body.classList.add('dark-mode');
+        if (btn) btn.textContent = '☀️';
+    }
+});
+
+const chatBtn = document.getElementById('aiChatBtn');
+const chatBox = document.getElementById('aiChatBox');
+const aiClose = document.getElementById('aiClose');
+const aiInput = document.getElementById('aiInput');
+const aiSend = document.getElementById('aiSend');
+const aiMessages = document.getElementById('aiMessages');
+
+chatBtn.onclick = () => { chatBox.style.display = chatBox.style.display === 'flex'? 'none' : 'flex'; }
+aiClose.onclick = () => { chatBox.style.display = 'none'; }
+
+function addMsg(text, who){
+  const div = document.createElement('div');
+  div.className = 'ai-msg ' + who;
+  div.innerText = text;
+  aiMessages.appendChild(div);
+  aiMessages.scrollTop = aiMessages.scrollHeight;
+}
+
+async function sendToRealAI(){
+  const q = aiInput.value.trim();
+  if(!q) return;
+  addMsg(q, 'user');
+  aiInput.value = '';
+  const thinking = document.createElement('div');
+  thinking.className = 'ai-msg bot';
+  thinking.innerText = 'Typing...';
+  aiMessages.appendChild(thinking);
+
+  try {
+    const res = await fetch('https://api.pollinations.ai/v1/chat/completions', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({
+        model: 'openai',
+        messages: [
+          {
+            role: 'system',
+            content: `You are BioLink AI. You are a friendly, normal AI like ChatGPT, but you are inside BioLink site for Ugandan students.
+            Rules:
+            1. Talk like a normal human AI - friendly, casual, helpful, not robotic.
+            2. You can answer ANYTHING - jokes, life, coding, homework, science, everything.
+            3. If it's about Biology, Chemistry, Physics, Geography, Agriculture, Food & Nutrition, explain well with simple examples for S1-S6.
+            4. Keep answers short and clear, not too long. Use emojis sometimes.
+            5. You are made by BioLink.`
+          },
+          {role:'user', content: q}
+        ],
+        stream: false
+      })
+    });
+    const data = await res.json();
+    thinking.remove();
+    const reply = data.choices?.[0]?.message?.content || "Oops, try again";
+    addMsg(reply, 'bot');
+  } catch(e){
+    thinking.remove();
+    addMsg("Check internet and try again", 'bot');
+  }
+}
+
+
+</script>
+<div class="popup-overlay" id="leaderboardPopup" style="display:none;">
+  <div class="popup-box">
+    <h2>🏆 Leaderboard</h2>
+    <div id="leaderboardList"></div>
+  </div>
+</div>
+
+
+
+
+<style id="biolink-modern-redesign">
+:root{
+ --ink:#17213b;--muted:#66718d;--paper:#f5f7ff;--surface:#ffffff;
+ --primary:#6257e8;--primary2:#8b5cf6;--teal:#16b8a6;--line:#e3e7f5;
+ --soft:#eef0ff;--shadow:0 18px 55px rgba(31,41,91,.12);
+}
+body{background-color:var(--paper)!important;background-image:radial-gradient(circle at 12% 12%,rgba(98,87,232,.10),transparent 28%),radial-gradient(circle at 88% 30%,rgba(22,184,166,.09),transparent 25%),linear-gradient(135deg,#f8f9ff,#edf2ff)!important;color:var(--ink)!important;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif!important}
+.navbar{background:rgba(255,255,255,.86)!important;border-bottom:1px solid var(--line)!important;box-shadow:0 5px 24px rgba(31,41,91,.05)}
+.gradient-bio{background:linear-gradient(120deg,#6257e8,#16b8a6)!important;-webkit-background-clip:text!important}
+.home-icon-btn,.login-nav-btn,.class-select-wrapper,.profile-circle-btn{background:#f0f1ff!important;border:1px solid #dfe2ff!important;color:var(--ink)!important}
+.home-icon-btn:hover,.login-nav-btn:hover,.profile-circle-btn:hover{background:#e2e4ff!important;border-color:#b9baff!important}
+.hero-badge{background:#eeedff!important;border-color:#d9d6ff!important;color:#5146c8!important}
+.hero-title,.dashboard-container h1{color:var(--ink)!important}
+.hero-description,.dashboard-container p{color:var(--muted)!important}
+.hero-cta-btn,.action-btn{background:linear-gradient(115deg,#6257e8,#8170f2)!important;box-shadow:0 9px 22px rgba(98,87,232,.22)!important}
+.hero-cta-btn:hover,.action-btn:hover{filter:brightness(1.06);transform:translateY(-2px)}
+.popup-overlay{background:rgba(16,24,52,.58)!important;backdrop-filter:blur(12px)!important}
+.popup-box,.content-box,.notes-drawer,.tasks-drawer{background:#fff!important;border:1px solid var(--line)!important;color:var(--ink)!important;box-shadow:var(--shadow)!important}
+.subject-circle-btn{background:#fff!important;border:2px solid #dcdfff!important}
+.subject-card-info,.topic-card{background:#fff!important;border-color:var(--line)!important}
+.subject-card-info h3,.topic-card-content h5,.drawer-section h4{color:var(--ink)!important}
+.subject-item-wrapper:hover .subject-circle-btn{border-color:var(--primary)!important;background:#f1f0ff!important}
+.subject-item-wrapper:hover .subject-card-info{border-color:var(--primary)!important}
+.content-box h2,.notes-header h3,.tasks-header h3,.timer-display{color:var(--primary)!important}
+.topic-card:hover,.topic-card.active{border-color:#a8a4ff!important}
+.topic-card-icon{background:#efefff!important}
+.notes-circle-btn,.tasks-circle-btn{background:linear-gradient(135deg,#6257e8,#16b8a6)!important}
+.drawer-section{background:#f7f8ff!important;border-color:var(--line)!important}
+.global-footer{background:rgba(255,255,255,.88)!important;border-color:var(--line)!important;color:var(--muted)!important}
+.quote-card{background:rgba(255,255,255,.82)!important;border-color:var(--line)!important}
+.quote-card p{color:var(--ink)!important}.quote-card span{color:var(--primary)!important}
+.edu-intro-overlay{background:#111936!important}.edu-dna-icon span{background:#8175ff!important;box-shadow:0 0 14px rgba(129,117,255,.65)!important}
+.edu-dna-icon span:nth-child(2){background:#16b8a6!important}.edu-dna-icon span:nth-child(3){background:#b8a5ff!important}
+.edu-title .highlight{background:linear-gradient(120deg,#8b83ff,#36d6c2)!important;-webkit-background-clip:text!important}
+.edu-progress-bar{background:linear-gradient(90deg,#8175ff,#16b8a6)!important}
+#aiChatBtn,.ai-header{background:#17213b!important;color:#fff!important}
+#aiChatBox{border-color:var(--line)!important;box-shadow:var(--shadow)!important}
+.ai-msg.bot{background:#f0f1ff!important;color:var(--ink)!important}
+.ai-msg.user{background:#6257e8!important}
+#biolinkAuth *{box-sizing:border-box}
+#biolinkAuth.popup-overlay{padding:20px;overflow-y:auto}
+#biolinkAuth .auth-shell{width:min(960px,100%);min-height:590px;display:grid;grid-template-columns: .92fr 1.08fr;background:#fff;border:1px solid rgba(255,255,255,.6);border-radius:28px;overflow:hidden;box-shadow:0 30px 90px rgba(7,13,40,.3);position:relative;animation:authEnter .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes authEnter{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+#biolinkAuth .auth-side{padding:48px 42px;background:radial-gradient(circle at 15% 12%,rgba(255,255,255,.22),transparent 28%),linear-gradient(145deg,#252b67,#6257e8 58%,#16a99f);color:#fff;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+#biolinkAuth .auth-side:after{content:"";position:absolute;width:300px;height:300px;border:1px solid rgba(255,255,255,.17);border-radius:50%;right:-120px;bottom:-100px;box-shadow:0 0 0 35px rgba(255,255,255,.04),0 0 0 75px rgba(255,255,255,.03)}
+#biolinkAuth .auth-brand{font-size:25px;font-weight:850;letter-spacing:-1px;position:relative;z-index:1}
+#biolinkAuth .auth-brand span{color:#71ead9}
+#biolinkAuth .auth-side h2{font-size:36px;line-height:1.12;letter-spacing:-1.2px;margin:28px 0 14px;position:relative;z-index:1}
+#biolinkAuth .auth-side p{color:rgba(255,255,255,.8);line-height:1.65;position:relative;z-index:1}
+#biolinkAuth .auth-perks{display:grid;gap:13px;position:relative;z-index:1;margin-top:28px}
+#biolinkAuth .auth-perks div{display:flex;gap:11px;align-items:center;font-size:13px;color:rgba(255,255,255,.94)}
+#biolinkAuth .auth-perks b{width:27px;height:27px;border-radius:9px;background:rgba(255,255,255,.16);display:grid;place-items:center}
+#biolinkAuth .auth-side small{color:rgba(255,255,255,.65);position:relative;z-index:1}
+#biolinkAuth .auth-main{padding:46px 54px;display:flex;flex-direction:column;justify-content:center;position:relative}
+#biolinkAuth .auth-close{position:absolute;right:22px;top:18px;border:0;background:#f2f3fa;color:#66718d;border-radius:50%;width:35px;height:35px;font-size:21px;cursor:pointer}
+#biolinkAuth .auth-eyebrow{font-size:11px;font-weight:800;letter-spacing:1.8px;color:#6257e8;text-transform:uppercase}
+#biolinkAuth .auth-heading{font-size:29px;letter-spacing:-.8px;color:#17213b;margin:9px 0 7px}
+#biolinkAuth .auth-sub{font-size:13px;color:#78819a;margin:0 0 24px;line-height:1.5}
+#biolinkAuth .auth-tabs{display:grid;grid-template-columns:1fr 1fr;background:#f1f2fb;border-radius:12px;padding:4px;margin-bottom:22px}
+#biolinkAuth .auth-tabs button{border:0;border-radius:9px;padding:11px;background:transparent;color:#747d97;font-weight:750;cursor:pointer;transition:.2s}
+#biolinkAuth .auth-tabs button.active{background:#fff;color:#5146c8;box-shadow:0 3px 10px rgba(31,41,91,.08)}
+#biolinkAuth .auth-form{display:grid;gap:13px}
+#biolinkAuth .auth-field label{display:block;font-size:12px;font-weight:750;color:#39435f;margin-bottom:7px}
+#biolinkAuth .auth-field input,#biolinkAuth .auth-field select{width:100%;height:46px;border:1px solid #e1e5f2;border-radius:11px;padding:0 13px;background:#fbfcff;color:#17213b;outline:none;font:inherit;font-size:13px;transition:.2s}
+#biolinkAuth .auth-field input:focus,#biolinkAuth .auth-field select:focus{border-color:#8175ff;box-shadow:0 0 0 3px rgba(98,87,232,.11)}
+#biolinkAuth .auth-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;color:#737d97}
+#biolinkAuth .auth-row label{display:flex;align-items:center;gap:7px}
+#biolinkAuth .auth-link{border:0;background:none;color:#6257e8;font-weight:750;cursor:pointer;padding:0}
+#biolinkAuth .auth-submit{height:48px;border:0;border-radius:12px;background:linear-gradient(110deg,#6257e8,#8170f2);color:#fff;font-weight:800;letter-spacing:.2px;cursor:pointer;box-shadow:0 8px 18px rgba(98,87,232,.23);transition:.2s}
+#biolinkAuth .auth-submit:hover{transform:translateY(-2px);filter:brightness(1.05)}
+#biolinkAuth .auth-message{min-height:18px;font-size:12px;color:#d04b63}
+#biolinkAuth .auth-message.ok{color:#159b82}
+#biolinkAuth .strength{display:flex;gap:4px;margin-top:7px}
+#biolinkAuth .strength i{height:4px;flex:1;border-radius:8px;background:#e8eaf3}
+#biolinkAuth .strength-label{font-size:10px;color:#8a92a8;margin-top:5px}
+#biolinkAuth .auth-foot{font-size:11px;color:#9299ac;text-align:center;margin-top:18px;line-height:1.5}
+#biolinkAuth .auth-form[hidden]{display:none!important}
+@media(max-width:720px){#biolinkAuth .auth-shell{grid-template-columns:1fr;max-width:480px}#biolinkAuth .auth-side{padding:25px 28px;min-height:185px}#biolinkAuth .auth-side h2{font-size:25px;margin:16px 0 5px}#biolinkAuth .auth-side p{margin:0;font-size:12px}#biolinkAuth .auth-perks,#biolinkAuth .auth-side small{display:none}#biolinkAuth .auth-main{padding:30px 26px 32px}#biolinkAuth .auth-heading{font-size:25px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+
+
+<script id="biolink-auth-redesign-js">
+(function(){
+ const portal=document.getElementById('biolinkAuth');
+ const oldPopup=document.getElementById('welcomePopup');
+ // Keep legacy calls working while routing all entry points to the new portal.
+ window.openLoginModal=function(){openAuthPortal('login')};
+ window.openAuthPortal=function(mode='login'){
+   if(oldPopup) oldPopup.style.display='none';
+   portal.style.display='flex'; document.body.style.overflow='hidden';
+   switchAuthTab(mode);
+   setTimeout(()=>document.getElementById(mode==='register'?'portalName':'portalLoginEmail')?.focus(),120);
+ };
+ window.closeAuthPortal=function(){portal.style.display='none';document.body.style.overflow='';};
+ window.switchAuthTab=function(mode){
+   const login=mode==='login';
+   document.getElementById('portalLoginForm').hidden=!login;
+   document.getElementById('portalRegisterForm').hidden=login;
+   document.getElementById('authLoginTab').classList.toggle('active',login);
+   document.getElementById('authRegisterTab').classList.toggle('active',!login);
+   document.getElementById('authHeading').textContent=login?'Your next chapter starts here.':'Build your BioLink space.';
+   document.getElementById('authSub').textContent=login?'Sign in to continue to your personal learning space.':'Create an account to keep your learning organised.';
+   document.getElementById('loginMessage').textContent='';
+   document.getElementById('registerMessage').textContent='';
+ };
+ window.showForm=function(mode){switchAuthTab(mode)};
+ window.togglePortalPassword=function(id,button){
+   const field=document.getElementById(id);field.type=field.type==='password'?'text':'password';
+   button.textContent=field.type==='password'?'Show':'Hide';
+ };
+ window.updatePasswordStrength=function(value){
+   const score=[value.length>=8,/[A-Z]/.test(value)&&/[a-z]/.test(value),/\d/.test(value),/[^A-Za-z0-9]/.test(value)].filter(Boolean).length;
+   document.querySelectorAll('#biolinkAuth .strength i').forEach((bar,i)=>bar.style.background=i<score?['#ef9b55','#e9c34b','#16b8a6','#6257e8'][score-1]:'#e8eaf3');
+   document.getElementById('strengthLabel').textContent=value.length===0?'Use 8+ characters with a mix of letters and numbers.':['Try a longer password.','Getting there — add letters and numbers.','Good password strength.','Strong password.'][Math.max(0,score-1)];
+ };
+ async function digest(value){
+   if(window.crypto?.subtle){
+     const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value));
+     return Array.from(new Uint8Array(bytes)).map(b=>b.toString(16).padStart(2,'0')).join('');
+   }
+   return value;
+ }
+ window.portalAuthSubmit=async function(event,mode){
+   event.preventDefault();
+   const message=document.getElementById(mode==='login'?'loginMessage':'registerMessage');
+   message.classList.remove('ok');message.textContent='';
+   const accounts=JSON.parse(localStorage.getItem('biolink_accounts')||'[]');
+   if(mode==='register'){
+     const name=document.getElementById('portalName').value.trim();
+     const email=document.getElementById('portalRegisterEmail').value.trim().toLowerCase();
+     const className=document.getElementById('portalClass').value;
+     const password=document.getElementById('portalRegisterPassword').value;
+     const confirm=document.getElementById('portalConfirmPassword').value;
+     if(password.length<8){message.textContent='Please use at least 8 characters.';return;}
+     if(password!==confirm){message.textContent='Those passwords do not match yet.';return;}
+     if(accounts.some(a=>a.email===email)){message.textContent='An account with this email already exists. Sign in instead.';return;}
+     accounts.push({name,email,className,passwordHash:await digest(password),createdAt:new Date().toISOString()});
+     localStorage.setItem('biolink_accounts',JSON.stringify(accounts));
+     localStorage.setItem('allUsers',JSON.stringify([...JSON.parse(localStorage.getItem('allUsers')||'[]'),{name,email,classId:className,loginTime:new Date().toLocaleString(),type:'Sign Up'}]));
+     enterBioLink(name,className,email);
+     return;
+   }
+   const email=document.getElementById('portalLoginEmail').value.trim().toLowerCase();
+   const password=document.getElementById('portalLoginPassword').value;
+   const account=accounts.find(a=>a.email===email);
+   if(!account||account.passwordHash!==await digest(password)){message.textContent='Email or password is not correct. Check and try again.';return;}
+   if(document.getElementById('portalRemember').checked)localStorage.setItem('isLoggedIn','true');
+   enterBioLink(account.name,account.className,email);
+ };
+ function enterBioLink(name,className,email){
+   localStorage.setItem('isLoggedIn','true');localStorage.setItem('activeUsername',name);
+   localStorage.setItem('user',JSON.stringify({name,email}));
+   window.activeUsername=name;window.currentClass=className||'S1';
+   const selector=document.getElementById('classSelector');if(selector&&className)selector.value=className;
+   const navText=document.getElementById('navLoginText');if(navText)navText.textContent=name;
+   if(typeof updateDashboardHeading==='function')updateDashboardHeading();
+   closeAuthPortal();
+   const home=document.getElementById('homePage');if(home)home.style.display='flex';
+   if(typeof showToast==='function')showToast('Welcome to BioLink, '+name+'!');
+ }
+ window.portalForgotPassword=function(){
+   const email=document.getElementById('portalLoginEmail').value.trim();
+   const msg=document.getElementById('loginMessage');msg.classList.remove('ok');
+   msg.textContent=email?'For this browser-only demo, ask your BioLink administrator to reset your account.':'Enter your email address first, then contact your BioLink administrator.';
+ };
+ // Escape closes the dialog; clicking the backdrop does too.
+ portal.addEventListener('click',e=>{if(e.target===portal)closeAuthPortal()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&portal.style.display==='flex')closeAuthPortal()});
+ // Restore an existing session name on refresh.
+ const savedName=localStorage.getItem('activeUsername');
+ if(savedName){window.activeUsername=savedName;const navText=document.getElementById('navLoginText');if(navText)navText.textContent=savedName;}
+ // Replace legacy automatic popup behavior with a clean first-visit portal.
+ document.addEventListener('DOMContentLoaded',()=>{
+   if(localStorage.getItem('isLoggedIn')!=='true')openAuthPortal('login');
+ });
+})();
+</script>
+
+</body>
+</html>
