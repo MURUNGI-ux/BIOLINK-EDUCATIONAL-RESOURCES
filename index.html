@@ -479,6 +479,11 @@ body.dark-mode .im-overlay{background:#11101b;color:#eee9ff}body.dark-mode .im-s
 @media(prefers-reduced-motion:reduce){.im-model-card,.im-subview,.atom-shell{transition:none;animation:none}}
 
 </style>
+
+<style id="biolink-access-modal-styles">
+.bio-access-modal[hidden]{display:none!important}.bio-access-modal{position:fixed;inset:0;z-index:12000;display:grid;place-items:center;padding:20px;font-family:inherit}.bio-access-backdrop{position:absolute;inset:0;background:rgba(15,18,35,.62);backdrop-filter:blur(7px)}.bio-access-dialog{position:relative;width:min(100%,510px);max-height:min(90vh,760px);overflow:auto;background:var(--surface,#fff);color:var(--text,#211e35);border:1px solid var(--line,#e5e7eb);border-radius:24px;padding:30px;box-shadow:0 24px 90px rgba(0,0,0,.28);animation:bioAccessIn .2s ease-out}.bio-access-close{position:absolute;right:17px;top:13px;border:0;background:var(--surface-soft,#f2f3f7);color:inherit;width:36px;height:36px;border-radius:50%;font-size:25px;cursor:pointer}.bio-access-kicker{display:inline-block;color:#6754db;font-size:10px;font-weight:900;letter-spacing:1.7px;margin-bottom:10px}.bio-access-dialog h2{font-size:25px;line-height:1.2;margin:0 40px 9px 0}.bio-access-description{color:var(--muted,#697080);font-size:14px;line-height:1.55;margin:0 0 20px}.bio-access-options{display:grid;gap:10px}.bio-access-option{width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:left;padding:16px;border:1px solid var(--line,#e5e7eb);border-radius:15px;background:var(--surface-soft,#f8f8fc);color:inherit;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}.bio-access-option:hover{transform:translateY(-2px);border-color:#8676e7;box-shadow:0 8px 22px rgba(103,84,219,.12)}.bio-access-option b{white-space:nowrap;color:#6754db;font-size:15px}.bio-access-option-copy{display:grid;gap:4px}.bio-access-option-copy strong{font-size:14px}.bio-access-option-copy small{font-size:11px;color:var(--muted,#697080)}.bio-access-featured{border-color:#8676e7;background:linear-gradient(110deg,rgba(103,84,219,.10),rgba(41,151,239,.08))}.bio-access-note{font-size:11px;line-height:1.55;color:var(--muted,#697080);margin:17px 0 0}@keyframes bioAccessIn{from{opacity:0;transform:translateY(9px) scale(.98)}to{opacity:1;transform:none}}@media(max-width:520px){.bio-access-dialog{padding:24px 18px;border-radius:19px}.bio-access-dialog h2{font-size:21px}.bio-access-option{padding:13px}}
+</style>
+
 </head>
 <body>
 <header class="navbar">
@@ -982,6 +987,7 @@ function renderResources(){
 function escapeHTML(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function openResource(i){
  const note=myLibraryNotes[i];if(!note)return;
+ if(window.BIOLINK_AUTH?.requireResource && !window.BIOLINK_AUTH.requireResource(note))return;
  const path=String(note.file||"").trim();
  if(!path){showModal("Resource unavailable","This resource does not yet have a file path.");return}
  const recent=JSON.parse(localStorage.getItem("bioLinkActivity")||"[]").filter(x=>x.file!==path);
@@ -1038,7 +1044,7 @@ renderVideoCards();
 const NEWSLETTER_ARTICLES = [
  {id:"welcome-edition",title:"Welcome to the BIO LINK Newsletter",category:"Student Life",date:"December 2026",summary:"An introduction to the newsletter and the learning ideas it will share.",content:["Welcome to the BIO LINK Newsletter — a space for useful learning ideas, academic information and stories that encourage students to keep growing.","Each edition can bring together study advice, science and technology, career guidance, student creativity and important academic notices. Check this section regularly for new articles and downloadable editions.","Remember: use the information as a starting point for learning, and always confirm important examination dates, school notices and application details with the relevant official institution."],pdf:"newsletter-pdfs/BIO_LINK_Starter_Newsletter.pdf"},
  {id:"study-smart",title:"Make Your Study Time Count",category:"Study Tips",date:"December 2026",summary:"Simple ways to plan revision, practise recall and make time for difficult topics.",content:["Good revision is not only about spending long hours with a book. It is also about using your time purposefully and checking what you can remember.","Start by choosing one topic and setting a clear goal. Read a short section, close your notes and write or explain the main ideas from memory. Then answer a few questions and check where you need more practice.","Break large topics into smaller parts. Include short breaks, rotate subjects across the week and return to topics you found difficult. A realistic timetable that you can follow is more useful than an overloaded one.","At the end of each study session, write down what you understood and what you will revisit next time."],pdf:""},
- {id:"curious-science",title:"Ask Questions Like a Scientist",category:"Science & Technology",date:"December 2026",summary:"Use observation, questions and evidence to explore everyday science.",content:["Science begins with curiosity. Notice something around you, ask a question about it and think about what evidence could help explain it.","A good investigation has a clear question and a fair way of collecting observations. Record what you see accurately, compare results and explain what the evidence suggests.","Never carry out a practical activity involving chemicals, heat, electricity or laboratory equipment without the guidance and supervision of your teacher. Use approved school procedures."],pdf:""}
+ {id:"curious-science",title:"Ask Questions Like a Scientist",category:"Science & Technology",date:"December 2026",summary:"Use observation, questions and evidence to explore everyday science.",content:["Science begins with curiosity. Notice something around you, ask a question about it and think about what evidence could help explain it.","A good investigation has a clear question and a fair way of collecting observations. Record what you see accurately, compare results and explain what the evidence suggests.","Never carry out a practical activity involving chemicals, heat, electricity or laboratory equipment without the guidance and supervision of your teacher. Use approved school procedures."],pdf:""},
  {id:"practical hands on",title:"HANDS ON WITH BIOLINK",category:"practical ",date:"December 2026",summary:"Use observation, questions and evidence to explore everyday science.",content:["Science begins with curiosity. Notice something around you, ask a question about it and think about what evidence could help explain it.","A good investigation has a clear question and a fair way of collecting observations. Record what you see accurately, compare results and explain what the evidence suggests.","Never carry out a practical activity involving chemicals, heat, electricity or laboratory equipment without the guidance and supervision of your teacher. Use approved school procedures."],pdf:""}
 ];
 function newsletterEscape(v){return escapeHTML(String(v??""))}
@@ -1722,27 +1728,80 @@ renderSubjects();renderResources();renderActivity();showQuestion();renderManager
  }
  $("bioGoogle").addEventListener("click",google);$("bioGoogleRegister").addEventListener("click",google);
  $("bioBackToAuth").addEventListener("click",()=>{$("bioAdminPending").classList.add("auth-hidden");$("authRoleScreen").classList.remove("auth-hidden");role="admin";mode="login";showForms()});
- // My Plan catalogue. Payment is confirmed only by the backend payment callback/webhook.
- const plans=[
-  {key:"teacher-studio",name:"Teacher Resource Studio",price:10000,desc:"Lifetime access to the educator resource workspace."},
-  {key:"science-lab",name:"Science Lab",price:5000,desc:"Lifetime access to the interactive Science Lab."},
-  {key:"human-body",name:"Human Body Simulator",price:10000,desc:"Lifetime access to the Human Body Simulator."},
-  {key:"resource-pdf",name:"PDF notes & subject resources",price:250,desc:"Pay once for each individual PDF or subject resource. Re-open it anytime."}
- ];
- const planSection=document.createElement("section");planSection.id="my-plan";planSection.className="section";planSection.innerHTML='<div class="container"><div class="section-heading"><span class="eyebrow">BIO LINK MEMBERSHIP</span><h2>My Plan</h2><p>Unlock the learning tools you need. Each purchase remains available on your account.</p></div><div class="plan-grid" id="bioPlanGrid"></div><p class="helper-note" id="bioPlanStatus">Payments are processed securely through the configured Intesa Pay checkout. Access is unlocked only after the server verifies payment.</p></div>';
- const contact=document.getElementById("contact");if(contact)contact.parentNode.insertBefore(planSection,contact.nextSibling);
- const grid=$("bioPlanGrid");
- plans.forEach(p=>{const c=document.createElement("article");c.className="plan-card";c.innerHTML=`<h3>${p.name}</h3><div class="plan-price">${p.price.toLocaleString("en-UG")} UGX${p.key==="resource-pdf"?" / item":""}</div><p>${p.desc}</p><button type="button" data-buy="${p.key}">Choose plan</button>`;grid.appendChild(c)});
- grid.addEventListener("click",async e=>{const b=e.target.closest("[data-buy]");if(!b)return;if(!session){$("bioPlanStatus").textContent="Please sign in before purchasing.";gate.hidden=false;return}try{const r=await api("/payments/intesa/create",{productKey:b.dataset.buy,returnUrl:location.href});if(r.checkoutUrl)location.href=r.checkoutUrl;else $("bioPlanStatus").textContent="Checkout could not be started. Please try again."}catch(err){$("bioPlanStatus").textContent=err.message}});
- // Resource-level PDF purchase hook: the backend must check ownership before returning the file.
- document.addEventListener("click",async e=>{const link=e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(!link)return;if(session?.role==="admin"&&session?.adminApproved)return;const resourceId=link.dataset.resourceId;if(!resourceId)return;e.preventDefault();try{const r=await api("/payments/intesa/create",{productKey:"resource-pdf",resourceId,returnUrl:location.href});if(r.checkoutUrl)location.href=r.checkoutUrl;else say("Unable to start payment.")}catch(err){alert(err.message)}});
+ // BIO LINK ACCESS & PAYMENT CHOOSER
+ // Prices are displayed here only. The Edge Function must independently validate
+ // product keys and prices before creating any IntesaPay checkout session.
+ const accessModal=document.createElement("div");
+ accessModal.id="bioAccessModal";
+ accessModal.className="bio-access-modal";
+ accessModal.hidden=true;
+ accessModal.innerHTML=`
+  <div class="bio-access-backdrop" data-access-close></div>
+  <section class="bio-access-dialog" role="dialog" aria-modal="true" aria-labelledby="bioAccessTitle">
+   <button class="bio-access-close" type="button" aria-label="Close" data-access-close>×</button>
+   <span class="bio-access-kicker">BIO LINK PREMIUM ACCESS</span>
+   <h2 id="bioAccessTitle">Choose how to access this feature</h2>
+   <p class="bio-access-description" id="bioAccessDescription">Select a payment option to continue learning.</p>
+   <div class="bio-access-options" id="bioAccessOptions"></div>
+   <p class="bio-access-note">Purchased individual resources remain available on your account. Subscriptions unlock premium resources while active. Payments are only recognised after server-side verification.</p>
+  </section>`;
+ document.body.appendChild(accessModal);
+ let pendingAccess={type:"resource",key:"",title:"Learning resource"};
+ const accessOptions=$("bioAccessOptions");
+ function closeAccessModal(){accessModal.hidden=true;document.body.style.overflow="";}
+ accessModal.querySelectorAll("[data-access-close]").forEach(b=>b.addEventListener("click",closeAccessModal));
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!accessModal.hidden)closeAccessModal()});
+ function goToPayment(plan){
+  if(!session){closeAccessModal();gate.hidden=false;say("Please sign in before choosing a payment option.");return;}
+  const q=new URLSearchParams({type:pendingAccess.type,item:pendingAccess.key,title:pendingAccess.title,plan});
+  location.href="payment.html?"+q.toString();
+ }
+ function showAccessChooser(type,key,title){
+  if(!session){gate.hidden=false;say("Please sign in to access BIO LINK premium resources.");return false;}
+  pendingAccess={type,key,title};
+  $("bioAccessTitle").textContent="Choose how to access "+title;
+  $("bioAccessDescription").textContent=type==="resource"?"Pay once for this resource and keep it in your account permanently.":"Choose a single visit or an unlimited subscription for premium learning tools.";
+  const oneTimeLabel=type==="resource"?"Buy this resource":"Pay for one visit";
+  accessOptions.innerHTML=`
+   <button class="bio-access-option" type="button" data-plan="single">
+    <span class="bio-access-option-copy"><strong>${oneTimeLabel}</strong><small>${type==="resource"?"Permanent access to this resource":"Access to this visit only"}</small></span>
+    <b>UGX 500</b>
+   </button>
+   <button class="bio-access-option" type="button" data-plan="weekly">
+    <span class="bio-access-option-copy"><strong>Weekly unlimited</strong><small>All premium resources for 7 days</small></span>
+    <b>UGX 10,000</b>
+   </button>
+   <button class="bio-access-option bio-access-featured" type="button" data-plan="monthly">
+    <span class="bio-access-option-copy"><strong>Monthly unlimited</strong><small>All premium resources for 30 days</small></span>
+    <b>UGX 25,000</b>
+   </button>`;
+  accessOptions.querySelectorAll("[data-plan]").forEach(b=>b.addEventListener("click",()=>goToPayment(b.dataset.plan)));
+  accessModal.hidden=false;document.body.style.overflow="hidden";
+  return false;
+ }
+ function requireResource(note){
+  const resourceKey=String(note.file||note.topic||"").trim();
+  if(!resourceKey)return showAccessChooser("resource","unknown-resource",note.topic||"Learning resource");
+  // Existing entitlement data is not yet loaded from a verified database table.
+  // Until the payment backend is connected, never assume a purchase succeeded.
+  return showAccessChooser("resource",resourceKey,note.topic||"Learning resource");
+ }
+ // Science Lab is charged per visit unless a valid subscription is confirmed server-side.
+ const scienceLink=document.querySelector('a[href="#science-lab"]');
+ if(scienceLink)scienceLink.addEventListener("click",e=>{e.preventDefault();e.stopImmediatePropagation();showAccessChooser("visit","science-lab","Science Lab")},true);
+ // Human Body Simulator is charged per visit. Periodic Table remains free.
+ const bodyButton=$("openBody");
+ if(bodyButton)bodyButton.addEventListener("click",e=>{e.preventDefault();e.stopImmediatePropagation();showAccessChooser("visit","human-body","Human Body Simulator")},true);
+ // Remove any old plan section if it was already inserted by an earlier version.
+ document.getElementById("my-plan")?.remove();
+ window.BIOLINK_AUTH_ACCESS={showAccessChooser,requireResource};
  // Restore a valid server session; no client-side/localStorage authentication is trusted.
  (async()=>{try{const {data,error}=await supabase.auth.getSession();if(!error&&data.session)await activateSupabase(data.session.user)}catch(_){/* Signed-out state */}})();
  // Add account controls beside the menu if available.
  const nav=document.querySelector(".navbar");if(nav){const bar=document.createElement("div");bar.id="bioAccountBar";bar.innerHTML='<span id="bioAccountName"></span><button type="button" id="bioSignOut">Sign out</button>';nav.appendChild(bar);$("bioSignOut").addEventListener("click",async()=>{try{await supabase.auth.signOut()}catch(_){}session=null;localStorage.removeItem("activeUsername");localStorage.removeItem("activeEmail");bar.classList.remove("show");document.body.dataset.bioRole="";gate.hidden=false;applyAccess()})}
  // Add stable IDs to the two model cards so the periodic table can be marked free.
  document.querySelectorAll("a,button").forEach(el=>{const t=(el.textContent||"").toLowerCase();if(t.includes("periodic table"))el.dataset.paidFeature="periodic-table";if(t.includes("human body simulator"))el.dataset.paidFeature="human-body"});
- window.BIOLINK_AUTH={getSession:()=>session,refreshAccess:applyAccess};
+ window.BIOLINK_AUTH={getSession:()=>session,refreshAccess:applyAccess,requireResource};
 })();
 </script>
 
