@@ -629,6 +629,28 @@ body.dark-mode .drawer-close{color:#fff}
 /* ================= END BIO LINK 2026 WORKSPACE REDESIGN ================= */
 
 </style>
+
+<style id="biolink-language-system">
+#bioLanguageGate[hidden]{display:none!important}
+#bioLanguageGate{position:fixed;inset:0;z-index:120000;background:linear-gradient(135deg,#073B3A,#087E78 58%,#1C8D83);display:flex;align-items:center;justify-content:center;padding:22px}
+.bio-language-card{width:min(650px,100%);background:#fff;border:1px solid #dceae6;border-radius:26px;padding:clamp(24px,5vw,42px);box-shadow:0 25px 80px #062b2a55;text-align:center;color:#173b38}
+.bio-language-kicker{font-size:10px;font-weight:900;letter-spacing:.2em;color:#087e78}
+.bio-language-card h2{font-size:clamp(25px,4vw,34px);margin:12px 0 8px;color:#174a45}
+.bio-language-card>p{margin:0 auto 24px;max-width:440px;color:#637a77;line-height:1.65;font-size:14px}
+.bio-language-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.bio-language-choice{display:flex;align-items:center;gap:13px;text-align:left;padding:16px;border:1px solid #dce9e6;border-radius:15px;background:#f7fbfa;color:#174a45;cursor:pointer;transition:.18s;font-weight:850}
+.bio-language-choice:hover{border-color:#087e78;background:#eaf5f2;transform:translateY(-2px)}
+.bio-language-choice .flag{font-size:27px}
+.bio-language-choice small{display:block;font-size:11px;color:#718680;font-weight:600;margin-top:3px}
+.bio-language-foot{font-size:11px!important;margin:20px 0 0!important;color:#718680!important}
+#google_translate_element{position:fixed!important;left:-10000px!important;top:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+.goog-te-banner-frame.skiptranslate{display:none!important}
+body{top:0!important}
+.goog-logo-link,.goog-te-gadget span{display:none!important}
+.goog-te-gadget{font-size:0!important}
+@media(max-width:520px){.bio-language-grid{grid-template-columns:1fr}.bio-language-choice{padding:14px}}
+</style>
+
 </head>
 <body>
 <header class="navbar">
@@ -1794,7 +1816,7 @@ renderSubjects();renderResources();renderActivity();showQuestion();renderManager
 .plan-card button:disabled{background:#e6e1f4;color:#492A91}
 #bioAccountBar{display:none;align-items:center;gap:10px}
 #bioAccountBar.show{display:flex}
-#bioAccountBar button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 12px;color:#492A91;font-weight:800}
+#bioAccountBar button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 12px;color:#492A91;font-weight:800}#bioAccountBar{flex-wrap:wrap}#bioChangeLanguage{white-space:nowrap}
 @media(max-width:760px){.auth-shell{grid-template-columns:1fr;max-width:520px}.auth-brand{padding:24px 28px}.auth-brand h1{font-size:30px;margin:12px 0}.auth-brand-foot{display:none}.auth-main{max-height:none;padding:26px}.auth-form-grid{grid-template-columns:1fr}.auth-field.full{grid-column:auto}}
 
 /* FINAL VISIBILITY FIX: keep discovery cards and WhatsApp shortcut visible */
@@ -1808,6 +1830,23 @@ renderSubjects();renderResources();renderActivity();showQuestion();renderManager
  .nav-links .nav-whatsapp svg{width:28px!important;height:28px!important}
 }
 </style>
+
+
+<div id="google_translate_element" aria-hidden="true"></div>
+<section id="bioLanguageGate" hidden role="dialog" aria-modal="true" aria-labelledby="bioLanguageTitle">
+ <div class="bio-language-card">
+  <div class="bio-language-kicker">BIO LINK • LANGUAGE SETTINGS</div>
+  <h2 id="bioLanguageTitle">Choose your preferred language</h2>
+  <p>Select the language you would like to use across BIO LINK. Menus, buttons, instructions and learning-interface text will be translated.</p>
+  <div class="bio-language-grid">
+   <button class="bio-language-choice" type="button" data-bio-language="en"><span class="flag">🇬🇧</span><span>English<small>Continue in English</small></span></button>
+   <button class="bio-language-choice" type="button" data-bio-language="sw"><span class="flag">🇰🇪</span><span>Kiswahili<small>Endelea kwa Kiswahili</small></span></button>
+   <button class="bio-language-choice" type="button" data-bio-language="fr"><span class="flag">🇫🇷</span><span>Français<small>Continuer en français</small></span></button>
+   <button class="bio-language-choice" type="button" data-bio-language="zh-CN"><span class="flag">🇨🇳</span><span>中文<small>使用中文继续</small></span></button>
+  </div>
+  <p class="bio-language-foot">You can change your language later using the language button beside your account.</p>
+ </div>
+</section>
 
 <div id="bioAuthGate" role="dialog" aria-modal="true" aria-labelledby="bioAuthTitle">
  <div class="auth-shell">
@@ -1861,6 +1900,19 @@ renderSubjects();renderResources();renderActivity();showQuestion();renderManager
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+window.googleTranslateElementInit=function(){
+ try{new google.translate.TranslateElement({pageLanguage:"en",includedLanguages:"en,sw,fr,zh-CN",autoDisplay:false, multilanguagePage:true},"google_translate_element")}catch(e){console.warn("Translation service could not initialise",e)}
+};
+(function(){
+ const s=document.createElement("script");
+ s.src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+ s.async=true;s.onerror=function(){console.warn("BIO LINK translation service is unavailable. English remains available.")};
+ document.head.appendChild(s);
+})();
+</script>
+
 <script id="biolink-auth-plan-script">
 (()=>{
  const API="/api"; // Payment/backend routes remain placeholders until a secure backend is added.
@@ -1871,6 +1923,37 @@ renderSubjects();renderResources();renderActivity();showQuestion();renderManager
  let role="student",mode="login",pendingEmail="",session=null;
  const $=id=>document.getElementById(id);
  const forms=["bioStudentLogin","bioStudentRegister","bioOtpForm","bioAdminLogin","bioAdminRegister"];
+
+ const languageGate=$("bioLanguageGate");
+ const supportedLanguages=["en","sw","fr","zh-CN"];
+ function languageStorageKey(){return "biolink_language_"+(session?.id||"device")}
+ function savedLanguage(){
+  const meta=session?.language||session?.preferred_language||session?.user_metadata?.preferred_language;
+  let local="";try{local=localStorage.getItem(languageStorageKey())||""}catch(_){}
+  return supportedLanguages.includes(meta)?meta:(supportedLanguages.includes(local)?local:"");
+ }
+ function setTranslateCookie(lang){
+  const value="/en/"+lang;
+  document.cookie="googtrans="+value+";path=/;max-age=31536000;SameSite=Lax";
+  try{localStorage.setItem("googtrans",value)}catch(_){}
+ }
+ function openLanguageGate(){if(languageGate)languageGate.hidden=false}
+ function closeLanguageGate(){if(languageGate)languageGate.hidden=true}
+ function requestTranslation(lang){
+  if(!supportedLanguages.includes(lang))return;
+  try{localStorage.setItem(languageStorageKey(),lang)}catch(_){}
+  setTranslateCookie(lang);
+  closeLanguageGate();
+  if(lang==="en"){
+   document.cookie="googtrans=;path=/;expires=Thu, 01 Jan 1970 00:00:00 GMT";
+   try{localStorage.removeItem("googtrans")}catch(_){}
+  }
+  // Save the preference to the signed-in Supabase account as well as this browser.
+  const save=async()=>{try{if(session?.id){const {error}=await supabase.auth.updateUser({data:{preferred_language:lang}});if(error)console.warn("Language preference could not be synced:",error.message)}}catch(e){console.warn("Language preference sync unavailable",e)}};
+  save().finally(()=>location.reload());
+ }
+ document.querySelectorAll("[data-bio-language]").forEach(button=>button.addEventListener("click",()=>requestTranslation(button.dataset.bioLanguage)));
+
  const say=(msg,ok=false)=>{status.textContent=msg;status.classList.toggle("ok",ok)};
  const showForms=()=>{forms.forEach(id=>$(id).classList.add("auth-hidden"));let id=role==="admin"?(mode==="login"?"bioAdminLogin":"bioAdminRegister"):(mode==="login"?"bioStudentLogin":"bioStudentRegister");$(id).classList.remove("auth-hidden");say("")};
  document.querySelectorAll("[data-role]").forEach(b=>b.addEventListener("click",()=>{role=b.dataset.role;document.querySelectorAll("[data-role]").forEach(x=>x.classList.toggle("active",x===b));showForms()}));
@@ -1882,7 +1965,11 @@ renderSubjects();renderResources();renderActivity();showQuestion();renderManager
  }
  async function formData(form){const out={};new FormData(form).forEach((v,k)=>{if(!(v instanceof File))out[k]=v});return out}
  function activate(data){
-  session=data.user||data;gate.hidden=true;
+  session=data.user||data;
+  const chosen=savedLanguage();
+  gate.hidden=true;
+  if(chosen){closeLanguageGate();setTranslateCookie(chosen)}
+  else{openLanguageGate()}
   const name=session.fullName||session.name||"Learner";
   localStorage.setItem("activeUsername",name);
   if(session.email)localStorage.setItem("activeEmail",session.email);
@@ -1918,7 +2005,7 @@ renderSubjects();renderResources();renderActivity();showQuestion();renderManager
  });
  async function activateSupabase(user){
   const meta=user.user_metadata||{};
-  session={id:user.id,email:user.email,fullName:meta.full_name||user.email,role:"student",adminApproved:false,entitlements:[]};
+  session={id:user.id,email:user.email,fullName:meta.full_name||user.email,role:"student",adminApproved:false,entitlements:[],preferred_language:meta.preferred_language||""};
   activate({user:session});
  }
  supabase.auth.onAuthStateChange(async(event,authSession)=>{
@@ -2013,7 +2100,7 @@ renderSubjects();renderResources();renderActivity();showQuestion();renderManager
  // Restore a valid server session; no client-side/localStorage authentication is trusted.
  (async()=>{try{const {data,error}=await supabase.auth.getSession();if(!error&&data.session)await activateSupabase(data.session.user)}catch(_){/* Signed-out state */}})();
  // Add account controls beside the menu if available.
- const nav=document.querySelector(".navbar");if(nav){const bar=document.createElement("div");bar.id="bioAccountBar";bar.innerHTML='<span id="bioAccountName"></span><button type="button" id="bioSignOut">Sign out</button>';nav.appendChild(bar);$("bioSignOut").addEventListener("click",async()=>{try{await supabase.auth.signOut()}catch(_){}session=null;localStorage.removeItem("activeUsername");localStorage.removeItem("activeEmail");bar.classList.remove("show");document.body.dataset.bioRole="";gate.hidden=false;applyAccess()})}
+ const nav=document.querySelector(".navbar");if(nav){const bar=document.createElement("div");bar.id="bioAccountBar";bar.innerHTML='<span id="bioAccountName"></span><button type="button" id="bioChangeLanguage" aria-label="Change language">🌐 Language</button><button type="button" id="bioSignOut">Sign out</button>';nav.appendChild(bar);$("bioChangeLanguage").addEventListener("click",()=>openLanguageGate());$("bioSignOut").addEventListener("click",async()=>{try{await supabase.auth.signOut()}catch(_){}session=null;localStorage.removeItem("activeUsername");localStorage.removeItem("activeEmail");bar.classList.remove("show");closeLanguageGate();document.body.dataset.bioRole="";gate.hidden=false;applyAccess()})}
  // Add stable IDs to the two model cards so the periodic table can be marked free.
  document.querySelectorAll("a,button").forEach(el=>{const t=(el.textContent||"").toLowerCase();if(t.includes("periodic table"))el.dataset.paidFeature="periodic-table";if(t.includes("human body simulator"))el.dataset.paidFeature="human-body"});
  window.BIOLINK_AUTH={getSession:()=>session,refreshAccess:applyAccess,requireResource};
